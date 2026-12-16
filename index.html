@@ -1,0 +1,2741 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3A57D6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sorties">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}</style>
+</head><body>
+<title>Sorties de Ntwan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout : bandeau "à faire bientôt", puis frise mois par mois, puis la réserve "toute l'année" */
+:root{
+  --bg:#F6F7FB; --card:#FFFFFF; --ink:#1B2340; --muted:#5B6382; --line:#E1E4EF;
+  --accent:#3A57D6; --accent-soft:#E7ECFF;
+  --sun:#B97E00; --sun-soft:#FFF3D1;
+  --leaf:#23855A; --leaf-soft:#DFF4E9;
+  --rose:#C2385F; --rose-soft:#FCE4EB;
+  --display:"Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121625; --card:#1B2034; --ink:#E9ECF8; --muted:#A1A8C5; --line:#2D344F;
+  --accent:#8EA2FF; --accent-soft:#252F57; --sun:#F2C14E; --sun-soft:#3A3120;
+  --leaf:#5FD39C; --leaf-soft:#173528; --rose:#FF8DAA; --rose-soft:#40202C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121625; --card:#1B2034; --ink:#E9ECF8; --muted:#A1A8C5; --line:#2D344F;
+  --accent:#8EA2FF; --accent-soft:#252F57; --sun:#F2C14E; --sun-soft:#3A3120;
+  --leaf:#5FD39C; --leaf-soft:#173528; --rose:#FF8DAA; --rose-soft:#40202C; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1}
+h2{font-size:22px}
+h3{font-size:17px;line-height:1.25}
+p{margin:0}
+.muted{color:var(--muted)}
+header{display:flex;flex-direction:column;gap:10px}
+.age{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.p-now{background:var(--leaf-soft);color:var(--leaf)}
+.p-soon{background:var(--rose-soft);color:var(--rose)}
+.p-next{background:var(--accent-soft);color:var(--accent)}
+.p-year{background:var(--sun-soft);color:var(--sun)}
+.p-done{background:var(--line);color:var(--muted)}
+.p-tag{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
+.p-elie{background:var(--sun-soft);color:var(--sun)}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.pill.st{font-family:inherit;border:2px solid transparent;cursor:pointer;padding:5px 12px;font-size:13px}
+.pill.p-top{background:transparent;border-color:var(--accent);color:var(--accent)}
+.pill.st[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.legend.has-sel .pill.st[aria-pressed="false"]{opacity:.45}
+.pill.st:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.soon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill.p-fav{background:transparent;border-color:#d6457a;color:#d6457a}
+.fav-btn{margin-left:auto;font:inherit;font-size:20px;line-height:1;background:transparent;border:0;padding:2px 4px;cursor:pointer;color:var(--muted)}
+.fav-btn[aria-pressed="true"]{color:#d6457a}
+.fav-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.card.isfav{border-color:#d6457a}
+.card .where,.card .when{font-size:13.5px;color:var(--muted)}
+.card .why{font-size:14px}
+.card .tip{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card a{color:var(--accent);font-weight:600;font-size:13.5px;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.card.isdone{opacity:.55}
+.card.isskip{opacity:.45;filter:grayscale(1);border-color:var(--line);box-shadow:none}
+.card.isskip .why,.card.isskip .tip,.card.isskip .when{display:none}
+.skip-btn[aria-pressed="true"]{background:var(--line);color:var(--ink)}
+.card .row{row-gap:6px;align-items:flex-start}
+.acts{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-left:auto}
+.acts .done-btn{text-align:center}
+.done-btn{font:inherit;font-size:12.5px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:3px 10px;cursor:pointer}
+.done-btn[aria-pressed="true"]{background:var(--leaf-soft);color:var(--leaf);border-color:transparent}
+.done-btn:focus-visible,.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.month{display:grid;grid-template-columns:150px 1fr;gap:16px;padding-block:18px;border-top:1px solid var(--line)}
+.month-label{display:flex;flex-direction:column;gap:4px}
+.month-label .m{font-family:var(--display);font-size:20px;font-weight:600}
+.month-label .note{font-size:12.5px;color:var(--muted)}
+.month-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;min-width:0}
+.bday{background:var(--sun-soft);border-radius:10px;padding:8px 10px;color:var(--sun);font-weight:600;font-size:13px}
+.always{display:flex;flex-direction:column;gap:22px}
+.cat{display:flex;flex-direction:column;gap:10px}
+.cat-h{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.cut{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.cut ul,.log ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.log{font-size:14px}
+@media (max-width:640px){.month{grid-template-columns:1fr;gap:10px}}
+@media (prefers-reduced-motion:no-preference){.card{transition:opacity .2s}}
+
+.tabs{display:flex;gap:6px;background:var(--line);padding:4px;border-radius:999px;align-self:flex-start}
+.tabs button{font:inherit;font-weight:600;font-size:14px;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:7px 18px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--card);color:var(--ink)}
+.tabs button:focus-visible,.chip:focus-visible,.mk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.mapbox svg{display:block;width:100%;height:auto}
+#map-paris{min-width:640px}
+.m-land{fill:var(--bg)} .m-paris{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;stroke-opacity:.5}
+.m-wood{fill:var(--leaf-soft)} .m-river{fill:none;stroke:var(--accent);stroke-opacity:.45;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.m-ring{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 5}
+.m-txt{fill:var(--muted);font-family:var(--body);font-size:12px}
+.m-lbl{fill:var(--ink);font-family:var(--body);font-size:12.5px;font-weight:500}
+.mk{cursor:pointer}
+.mk circle{stroke:var(--card);stroke-width:2}
+.mk text{fill:var(--card);font-family:var(--body);font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk.s-now circle{fill:var(--leaf)} .mk.s-next circle{fill:var(--accent)} .mk.s-year circle{fill:var(--sun)}
+.mk.sel circle{stroke:var(--ink);stroke-width:3}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip i.s-now{background:var(--leaf)} .chip i.s-next{background:var(--accent)} .chip i.s-year{background:var(--sun)}
+.chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.blk{display:flex;flex-direction:column;gap:14px;min-width:0}
+.place-link{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
+.mk.dim{opacity:.22}
+.place-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.place-head a{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
+.maplegend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.maplegend span{display:inline-flex;gap:6px;align-items:center}
+.maplegend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="tabs" role="group" aria-label="Vue">
+      <button id="tab-plan" data-v="plan" aria-pressed="true">Planning</button>
+      <button id="tab-map" data-v="map" aria-pressed="false">Carte</button>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrer">
+      <button id="f-all" data-f="all" aria-pressed="true">Tout</button>
+      <button id="f-antony" data-f="antony" aria-pressed="false">Antony et environs</button>
+      <button id="f-spec" data-f="spectacle" aria-pressed="false">Théâtre et spectacles</button>
+      <button id="f-in" data-f="interieur" aria-pressed="false">Au chaud (intérieur)</button>
+      <button id="f-out" data-f="exterieur" aria-pressed="false">Dehors</button>
+      <button id="f-free" data-f="gratuit" aria-pressed="false">Gratuit</button>
+      <button id="f-night" data-f="soir" aria-pressed="false">En soirée</button>
+    </div>
+    <div class="legend" id="legend">
+      <button class="pill st p-now" id="st-now" data-s="now" aria-pressed="false">En cours</button>
+      <button class="pill st p-soon" id="st-soon" data-s="soon" aria-pressed="false">Se termine bientôt</button>
+      <button class="pill st p-next" id="st-next" data-s="next" aria-pressed="false">À venir</button>
+      <button class="pill st p-year" id="st-year" data-s="year" aria-pressed="false">Toute l'année</button>
+      <button class="pill st p-top" id="st-top" data-s="top" aria-pressed="false">Cadre bleu : coup de cœur</button>
+      <button class="pill st p-fav" id="st-fav" data-s="fav" aria-pressed="false">♥ Mes cœurs</button>
+      <button class="pill st p-done" id="st-done" data-s="done" aria-pressed="false">Déjà fait</button>
+    </div>
+  </header>
+
+  <section id="carte" hidden>
+    <div class="maplegend">
+      <span><i style="background:var(--leaf)"></i>Une sortie ouverte en ce moment</span>
+      <span><i style="background:var(--accent)"></i>Sortie à venir</span>
+      <span><i style="background:var(--sun)"></i>Possible toute l'année</span>
+      <span>Le chiffre indique le nombre de sorties au même endroit.</span>
+    </div>
+    <div class="blk" id="blk-paris">
+    <div class="sec-head"><h2>Paris</h2><span class="muted" style="font-size:13px">touchez un point pour ne garder que ses sorties</span></div>
+    <div class="mapbox"><svg id="map-paris" viewBox="0 0 700 400" role="group" aria-label="Carte de Paris"></svg></div>
+    </div>
+    <div class="blk" id="detail" hidden>
+      <div class="place-head"><h2 id="place-name"></h2><button class="chip" id="place-close">← Tout afficher</button></div>
+      <a id="place-link" class="place-link" target="_blank" rel="noopener">Ouvrir dans Google Maps ↗</a>
+      <div class="soon-grid" id="place-cards"></div>
+    </div>
+    <div class="blk" id="blk-idf">
+    <div class="sec-head"><h2>Autour de Paris</h2><span class="muted" style="font-size:13px">cercles : 10, 20 et 40 km de Notre-Dame, à vol d'oiseau</span></div>
+    <div class="mapbox"><svg id="map-idf" viewBox="0 0 700 560" role="group" aria-label="Carte de l'Île-de-France"></svg></div>
+    </div>
+    <div class="blk" id="rest">
+    <div class="sec-head"><h2>Tous les lieux</h2></div>
+    <div class="chips" id="chips"></div>
+    <div class="sec-head"><h2>Sans lieu fixe</h2><span class="muted" style="font-size:13px">partout dans Paris, ou plusieurs lieux au choix</span></div>
+    <div class="soon-grid" id="nowhere-cards"></div>
+    <p class="muted" style="font-size:13px">Carte schématique : les points sont placés à la bonne position, à quelques centaines de mètres près. Utilisez le lien Google Maps pour l'itinéraire.</p>
+    </div>
+  </section>
+
+  <section id="soon">
+    <div class="sec-head"><h2>Ce qu'on peut faire en ce moment</h2><span class="muted" style="font-size:13px">déjà ouvert, le plus urgent d'abord</span></div>
+    <div class="soon-grid" id="soon-grid"></div>
+  </section>
+
+  <section id="next">
+    <div class="sec-head"><h2>Ça ouvre dans les 3 prochaines semaines</h2><span class="muted" style="font-size:13px">à réserver dès maintenant</span></div>
+    <div class="soon-grid" id="next-grid"></div>
+  </section>
+
+  <section id="theatre">
+    <div class="sec-head"><h2>Théâtre et spectacles</h2><span class="muted" style="font-size:13px">tous les spectacles à venir, par date</span></div>
+    <div class="soon-grid" id="theatre-grid"></div>
+  </section>
+
+  <section id="months-sec">
+    <div class="sec-head"><h2>Le planning mois par mois</h2><span class="muted" style="font-size:13px">dans chaque mois : par date de début, les sorties sans date précise à la fin</span></div>
+    <div id="months"></div>
+  </section>
+
+  <section id="always-sec">
+    <div class="sec-head"><h2>Les valeurs sûres, toute l'année</h2><span class="muted" style="font-size:13px">pour un dimanche sans plan</span></div>
+    <div class="always" id="always"></div>
+  </section>
+
+
+  <section id="done-sec" hidden>
+    <div class="sec-head"><h2>Déjà fait</h2><span class="muted" style="font-size:13px">touchez « Fait ✓ » pour remettre une sortie à sa place</span></div>
+    <div class="soon-grid" id="done-grid"></div>
+  </section>
+
+  <section id="skipped" hidden>
+    <div class="sec-head"><h2>Pas intéressé</h2><span class="muted" style="font-size:13px">touchez « Pas intéressé ✕ (annuler) » pour remettre une sortie à sa place</span></div>
+    <div class="soon-grid" id="skipped-grid"></div>
+  </section>
+
+  <section class="log">
+    <h2>Mises à jour</h2>
+    <p class="muted" style="font-size:13px" id="updated"></p>
+    <ul id="log"></ul>
+    <p class="muted" style="font-size:13px">Les dates et prix viennent des sites officiels ou des agendas (Sortir à Paris, Familin'Paris, Paris.fr). Ils changent souvent : vérifiez sur le lien avant de réserver. Les cœurs, « Fait » et « Pas intéressé » suivent votre compte Claude d'un appareil à l'autre.</p>
+  </section>
+</div>
+
+<script type="application/json" id="data">
+{
+ "updated": "2026-12-16",
+ "birthday": "2027-01",
+ "log": [
+  {
+   "date": "2026-12-16",
+   "text": "Mise à jour hebdo : 3 spectacles musicaux dès 3 ans ajoutés à Paris 14e (Peter Pan à Bobino, Pocahontas et La Belle au bois dormant à la Gaîté Rive Gauche)."
+  },
+  {
+   "date": "2026-12-16",
+   "text": "Les cœurs, « Fait » et « Pas intéressé » sont maintenant enregistrés avec votre compte et se retrouvent sur tous vos appareils."
+  },
+  {
+   "date": "2026-12-16",
+   "text": "Petit cœur sur chaque sortie pour garder vos coups de cœur, et filtre « ♥ Mes cœurs » dans la légende."
+  },
+  {
+   "date": "2026-12-15",
+   "text": "Nouvelle section « Déjà fait » en bas du planning et filtre « Déjà fait » dans la légende."
+  },
+  {
+   "date": "2026-12-14",
+   "text": "Mise à jour : éveil musical du 19 décembre (Des Familles et des Liens) ajouté, Ernest et Célestine aussi à Sceaux et Massy, dates du Village de Noël revues."
+  },
+  {
+   "date": "2026-12-06",
+   "text": "Le Noël d'Ernest et Célestine ajouté (cinéma Rex à Châtenay-Malabry et Paris 14e)."
+  },
+  {
+   "date": "2026-12-06",
+   "text": "Cinéma Le Sélect (Antony) : ciné-goûter Gruffalo le 9 décembre et ciné-concert de Noël le 22 décembre ajoutés."
+  },
+  {
+   "date": "2026-11-11",
+   "text": "Nouvelle section « Théâtre et spectacles » : 12 pièces ajoutées (Paris, Massy, Sceaux)."
+  },
+  {
+   "date": "2026-11-11",
+   "text": "Antony : 4 spectacles du théâtre L'Azimut ajoutés (mars à mai 2027), ateliers hebdomadaires de l'association Des Familles et des Liens, ateliers et escalade."
+  },
+  {
+   "date": "2026-11-11",
+   "text": "Ajout des sorties locales à Antony : village de Noël, théâtre L'Azimut, médiathèques, cinéma Le Sélect, parc Heller."
+  },
+  {
+   "date": "2026-11-10",
+   "text": "Ajout de la vue Carte."
+  },
+  {
+   "date": "2026-11-10",
+   "text": "Relecture complète : erreurs corrigées (tarifs selon l'âge, infos périmées), prix non vérifiés retirés."
+  },
+  {
+   "date": "2026-11-10",
+   "text": "17 sorties datées ajoutées (Salon de l'Agriculture, Nouvel An chinois, bal des pompiers, Nuit des étoiles...) et 14 valeurs sûres, rangées par thème."
+  },
+  {
+   "date": "2026-11-10",
+   "text": "Première version du planning, jusqu'à octobre 2027."
+  }
+ ],
+ "events": [
+  {
+   "id": "souris",
+   "title": "Le Paris des Souris",
+   "from": "2026-11-11",
+   "to": null,
+   "month": "2026-11",
+   "where": "66 rue Saint-Dominique, Paris 7e",
+   "age": "Tout âge",
+   "price": "Enfant 11,90 €, adulte 17,90 €",
+   "tags": [
+    "interieur"
+   ],
+   "top": true,
+   "why": "2 000 ans d'histoire de Paris racontés à hauteur de souris, avec décors miniatures. Ouvert depuis le 11 novembre, pour 6 mois environ.",
+   "tip": "Ouvert pour environ 6 mois à partir du 11 novembre 2026, sans date de fin précise annoncée : à faire avant avril.",
+   "url": "https://feverup.com/m/811922"
+  },
+  {
+   "id": "odyssee",
+   "title": "L'Odyssée Lumineuse",
+   "from": "2026-11-14",
+   "to": "2027-01-24",
+   "month": "2026-11",
+   "where": "Parc Floral, Bois de Vincennes, Paris 12e",
+   "age": "Tout âge",
+   "price": "Billetterie en ligne",
+   "tags": [
+    "exterieur",
+    "soir"
+   ],
+   "top": true,
+   "why": "1 200 lanternes, dragons, fontaines illuminées et aurores boréales. Parcours facile en poussette ou à pied.",
+   "tip": "Arriver à l'ouverture (dès la nuit tombée) pour éviter la foule et le coucher tardif.",
+   "url": "https://odysseelumineuse.fr/paris"
+  },
+  {
+   "id": "musee-herbe",
+   "title": "« Admirez-les tous ! » au Musée en Herbe",
+   "from": "2026-04-16",
+   "to": "2026-12-31",
+   "month": "2026-11",
+   "where": "Musée en Herbe, Paris 1er",
+   "age": "Dès 3 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur"
+   ],
+   "why": "Le musée d'art pensé pour les petits : expo à hauteur d'enfant, jeux de piste. Format court (environ 1 h).",
+   "tip": "Se termine le 31 décembre.",
+   "url": "https://www.musee-en-herbe.com"
+  },
+  {
+   "id": "lanternes",
+   "title": "Nuits Indiennes, festival des lanternes",
+   "from": "2026-11-27",
+   "to": "2027-02-21",
+   "month": "2026-12",
+   "where": "Jardin d'Acclimatation, Paris 16e",
+   "age": "Tout âge",
+   "price": "Prix sur le site",
+   "tags": [
+    "exterieur",
+    "soir"
+   ],
+   "top": true,
+   "why": "2 000 lanternes et sculptures lumineuses sur le thème de l'Inde. Le meilleur combo : manèges l'après-midi, lanternes à la nuit tombée.",
+   "tip": "Venir vers 15 h pour profiter des manèges et de la ferme, puis enchaîner.",
+   "url": "https://www.paris.fr/evenements/nuits-indiennes-le-festival-des-lanternes-au-jardin-d-acclimatation-127065"
+  },
+  {
+   "id": "allebrilles",
+   "title": "Parade illuminée des Allebrilles",
+   "from": "2026-12-05",
+   "to": "2026-12-05",
+   "month": "2026-12",
+   "where": "Parc de la Villette, Paris 19e",
+   "age": "Tout âge",
+   "price": "Gratuit",
+   "tags": [
+    "exterieur",
+    "gratuit",
+    "soir"
+   ],
+   "why": "Parade de créatures fantastiques, lucioles et marionnettes géantes. Un seul soir, samedi 5 décembre.",
+   "tip": "À coupler avec la Cité des enfants l'après-midi.",
+   "url": "https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/guides/180840-light-festivals-2026-2027-the-stunning-light-trails-to-see-in-paris-and-ile-de-france"
+  },
+  {
+   "id": "feeries",
+   "title": "Les Féeries de Noël (ex-Parc Enchanté)",
+   "from": "2026-12-04",
+   "to": "2027-01-02",
+   "month": "2026-12",
+   "where": "Parc André-Citroën, Paris 15e",
+   "age": "Tout âge",
+   "price": "Billetterie Fever",
+   "tags": [
+    "exterieur",
+    "soir"
+   ],
+   "top": true,
+   "why": "Parcours de 1,3 km avec comédiens, créatures magiques, feu d'artifice et rencontre avec le Père Noël. Très adapté à 3-4 ans.",
+   "tip": "Ouvert 18 h-22 h. Fermé lundi et mardi hors vacances, et les 24, 25 et 31 décembre.",
+   "url": "https://leparcenchante.fr"
+  },
+  {
+   "id": "grrole",
+   "title": "Le Grrôle de Noël (spectacle)",
+   "from": "2026-11-15",
+   "to": "2026-12-30",
+   "month": "2026-12",
+   "where": "Théâtre de la Gaîté Rive Gauche, Paris 14e",
+   "age": "Dès 3 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Comédie musicale d'1 h 10 inspirée du Grinch. Une bonne première expérience de théâtre.",
+   "tip": "",
+   "url": "https://www.sortiraparis.com/en/what-to-see-in-paris/shows/guides/128452-shows-to-see-in-paris-during-the-2026-christmas-season"
+  },
+  {
+   "id": "playmobil",
+   "title": "Playmobil aux Invalides : le Moyen Âge",
+   "from": "2026-12-21",
+   "to": "2027-01-03",
+   "month": "2026-12",
+   "where": "Musée de l'Armée, Paris 7e",
+   "age": "Dès 4 ans",
+   "price": "6 € réduit, 18 € plein",
+   "tags": [
+    "interieur"
+   ],
+   "top": true,
+   "why": "Grands dioramas Playmobil de chevaliers et châteaux forts. Courte période, pendant les vacances de Noël.",
+   "tip": "Fin annoncée le 3 ou le 10 janvier selon les sources : viser la semaine de Noël.",
+   "url": "https://billetterie.musee-armee.fr/fr-FR/produits?famille=2531139014950400059"
+  },
+  {
+   "id": "miniature",
+   "title": "La Nuit des Géants à France Miniature",
+   "from": "2026-11-28",
+   "to": "2027-01-03",
+   "month": "2026-12",
+   "where": "Élancourt (78)",
+   "age": "Tout âge",
+   "price": "Billetterie en ligne",
+   "tags": [
+    "exterieur",
+    "soir"
+   ],
+   "why": "Les monuments de France en miniature, illuminés pour Noël. Les enfants adorent être « plus grands que la tour Eiffel ».",
+   "tip": "Alternative si on a déjà fait les lanternes de Paris.",
+   "url": "https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/guides/180840-light-festivals-2026-2027-the-stunning-light-trails-to-see-in-paris-and-ile-de-france"
+  },
+  {
+   "id": "grandpalais",
+   "title": "La patinoire du Grand Palais",
+   "from": "2026-12-12",
+   "to": "2027-01-06",
+   "month": "2026-12",
+   "where": "Grand Palais, Paris 8e",
+   "age": "Tout âge",
+   "price": "Dès 27 €",
+   "tags": [
+    "interieur"
+   ],
+   "why": "Patiner sous l'immense verrière du Grand Palais. À 3-4 ans, c'est une première glisse en tenant la main.",
+   "tip": "Venir en matinée, c'est plus calme. Vérifier sur le site s'il y a un espace pour les petits.",
+   "url": "https://www.familinparis.fr/tag/pour-les-0-6-ans"
+  },
+  {
+   "id": "artsforains",
+   "title": "Le Festival du Merveilleux",
+   "from": null,
+   "to": null,
+   "month": "2026-12",
+   "where": "Musée des Arts forains, Paris 12e",
+   "age": "Tout âge",
+   "price": "Billetterie en ligne",
+   "tags": [
+    "interieur"
+   ],
+   "why": "Les manèges anciens du musée en libre accès, avec spectacles de magie et d'automates. Un Noël d'un autre temps.",
+   "tip": "Uniquement pendant les vacances de Noël, dates exactes à vérifier.",
+   "url": "https://www.arts-forains.com"
+  },
+  {
+   "id": "noeldisney",
+   "title": "Noël à Disneyland Paris",
+   "from": "2026-11-07",
+   "to": "2027-01-06",
+   "month": "2026-12",
+   "where": "Marne-la-Vallée (77)",
+   "age": "Tout âge",
+   "price": "Payant dès 3 ans (tarif enfant 3-11 ans)",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Parade de Noël, sapin géant et neige sur Main Street. Fantasyland est fait pour son âge.",
+   "tip": "Éviter les week-ends de décembre, très chargés. Un jour de semaine avant les vacances est plus calme.",
+   "url": "https://www.disneylandparis.com"
+  },
+  {
+   "id": "disneyice",
+   "title": "Disney sur Glace : le Voyage Enchanté",
+   "from": "2027-01-06",
+   "to": "2027-01-17",
+   "month": "2027-01",
+   "where": "Adidas Arena, Porte de la Chapelle, Paris 18e",
+   "age": "Tout âge",
+   "price": "Billetterie ouverte",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "top": true,
+   "why": "Les personnages Disney sur patins. Idée de cadeau pour ses 4 ans, juste au bon moment.",
+   "tip": "Réserver dès maintenant pour un week-end, les places partent vite.",
+   "url": "https://www.sortiraparis.com/en/what-to-see-in-paris/shows/articles/126627-disney-on-ice-in-paris-the-enchanted-journey-at-the-porte-de-la-chapelle-arena"
+  },
+  {
+   "id": "fables",
+   "title": "Les Fables de La Fontaine, expo immersive",
+   "from": null,
+   "to": null,
+   "month": "2027-01",
+   "where": "Galerie Berri Washington, Paris 8e",
+   "age": "Dès 4 ans",
+   "price": "1,50 € jusqu'à 3 ans, 13,90 € dès 4 ans, adulte 19,90 €",
+   "tags": [
+    "interieur"
+   ],
+   "why": "Projections à 360°, décors et jeux interactifs autour des fables (le Corbeau, la Cigale...). L'expo est conseillée à partir de 4 ans.",
+   "tip": "Compter 1 h 30. Fermé le lundi hors vacances. Pas de date de fin annoncée : vérifier qu'elle est toujours ouverte avant d'y aller.",
+   "url": "https://fables.cites-immersives.fr/paris/"
+  },
+  {
+   "id": "chiens",
+   "title": "« Chiens et chats » + la Cité des enfants",
+   "from": null,
+   "to": "2027-03-07",
+   "month": "2027-01",
+   "where": "Cité des sciences, Paris 19e",
+   "age": "Dès 4 ans (Cité des enfants : 2-7 ans)",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur"
+   ],
+   "top": true,
+   "why": "L'expo sur les chiens et chats est faite pour les 4 ans et plus, et la Cité des enfants 2-7 ans est l'un des meilleurs lieux de Paris à cet âge (eau, chantier, maison).",
+   "tip": "Réserver un créneau de 1 h 30 pour la Cité des enfants, ils sont limités.",
+   "url": "https://www.cite-sciences.fr"
+  },
+  {
+   "id": "thoiry-lum",
+   "title": "Thoiry Lumières Sauvages",
+   "from": "2026-10-17",
+   "to": "2027-03-07",
+   "month": "2027-02",
+   "where": "WOW Safari Thoiry (78)",
+   "age": "Tout âge",
+   "price": "Enfant 19 €, adulte 23 €",
+   "tags": [
+    "exterieur",
+    "soir"
+   ],
+   "top": true,
+   "why": "Le plus grand parcours lumineux de la région (3 km, environ 2 h). Ouvert jusqu'au 7 mars, donc faisable pendant les vacances d'hiver quand les autres festivals de lumière sont finis.",
+   "tip": "Pas ouvert tous les soirs : vérifier le calendrier. Le billet journée safari inclut le parcours, donc faire safari en voiture l'après-midi puis lumières.",
+   "url": "https://www.thoiry.net/thoiry-lumieres-sauvages/"
+  },
+  {
+   "id": "mirokai",
+   "title": "L'Expérience Mirokaï (robots)",
+   "from": null,
+   "to": null,
+   "month": "2027-02",
+   "where": "Enchanted Tools, 18 rue de la Fontaine-au-Roi, Paris 11e",
+   "age": "Tout âge",
+   "price": "Gratuit, sur inscription",
+   "tags": [
+    "interieur",
+    "gratuit"
+   ],
+   "why": "Rencontre avec des robots au look de dessin animé. Court et gratuit, parfait pour un mercredi de vacances.",
+   "tip": "Uniquement le mercredi. S'inscrire à l'avance.",
+   "url": "https://feverup.com/m/569370",
+   "anytime": true
+  },
+  {
+   "id": "cirque",
+   "title": "Cirque d'Hiver Bouglione : « Volte »",
+   "from": "2026-10-10",
+   "to": "2027-03-07",
+   "month": "2027-02",
+   "where": "Cirque d'Hiver, Paris 11e",
+   "age": "Tout âge",
+   "price": "Billetterie en ligne",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Le vrai cirque classique sous un chapiteau en dur, depuis 1852. Clowns, acrobates, musique live.",
+   "tip": "Choisir une séance de 14 h plutôt que le soir.",
+   "url": "https://www.paris.fr/evenements/volte-le-nouveau-spectacle-du-cirque-bouglione-126938"
+  },
+  {
+   "id": "nouvelanchinois",
+   "title": "Défilé du Nouvel An chinois",
+   "from": null,
+   "to": null,
+   "month": "2027-02",
+   "where": "Paris 13e (avenue d'Ivry, avenue de Choisy)",
+   "age": "Tout âge",
+   "price": "Gratuit",
+   "tags": [
+    "exterieur",
+    "gratuit"
+   ],
+   "why": "Dragons, lions dansants, pétards et tambours. Le Nouvel An tombe le 6 février 2027, le grand défilé du 13e a lieu un dimanche autour de cette date.",
+   "tip": "Se placer tôt sur le parcours, et casque anti-bruit pour les pétards.",
+   "url": "https://www.paris.fr"
+  },
+  {
+   "id": "carnaval",
+   "title": "Carnaval de Paris",
+   "from": null,
+   "to": null,
+   "month": "2027-02",
+   "where": "De la place Gambetta à la place de la République",
+   "age": "Tout âge",
+   "price": "Gratuit",
+   "tags": [
+    "exterieur",
+    "gratuit"
+   ],
+   "why": "Grand défilé costumé et musical avec la vache Pimprenelle. Il vient déguisé, c'est tout le plaisir.",
+   "tip": "Date 2027 à confirmer (en général un dimanche de février).",
+   "url": "https://parisjetaime.com/eng/event/paris-carnival-e107"
+  },
+  {
+   "id": "hotwheels",
+   "title": "Hot Wheels Monster Trucks Live : Colour Bash",
+   "from": "2027-03-20",
+   "to": "2027-03-20",
+   "month": "2027-03",
+   "where": "Plenitude Arena (ex-Paris La Défense Arena), Nanterre",
+   "age": "Tout âge, très bruyant",
+   "price": "Billetterie ouverte",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Monster trucks géants et explosions de couleurs. Génial si Ntwan aime les voitures.",
+   "tip": "Samedi 20 mars, séance de 11 h 30 plutôt que 18 h 30. Casque anti-bruit enfant indispensable.",
+   "url": "https://www.plenitudearena.com/evenement/hot-wheels-monster-trucks-live-colour-bash/"
+  },
+  {
+   "id": "zoo",
+   "title": "Parc zoologique de Paris",
+   "from": null,
+   "to": null,
+   "month": "2027-03",
+   "where": "Bois de Vincennes, Paris 12e",
+   "age": "Tout âge",
+   "price": "Prix sur le site",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Girafes, lions, manchots, grande serre tropicale. Au printemps, les animaux sont actifs et c'est moins bondé qu'en été.",
+   "tip": "La grande serre sert d'abri s'il pleut.",
+   "url": "https://www.parczoologiquedeparis.fr",
+   "anytime": true
+  },
+  {
+   "id": "agriculture",
+   "title": "Salon de l'Agriculture",
+   "from": "2027-02-27",
+   "to": "2027-03-07",
+   "month": "2027-03",
+   "where": "Paris Expo, Porte de Versailles, Paris 15e",
+   "age": "Tout âge",
+   "price": "Gratuit pour les moins de 6 ans (tarif 2026)",
+   "tags": [
+    "interieur"
+   ],
+   "why": "Vaches géantes, moutons, cochons, chevaux et poules en vrai, au chaud. Une des sorties préférées des petits.",
+   "tip": "Du 27 février au 7 mars 2027. Venir en semaine à l'ouverture, le week-end est bondé.",
+   "url": "https://tpeactu.fr/2026/08/18/salon-agriculture-2027-dates-tarifs-programme/",
+   "top": true
+  },
+  {
+   "id": "paques",
+   "title": "Chasse aux œufs de Pâques",
+   "from": null,
+   "to": null,
+   "month": "2027-03",
+   "where": "Vaux-le-Vicomte, Chantilly, Jardin d'Acclimatation...",
+   "age": "Tout âge",
+   "price": "Selon le lieu",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Pâques tombe le 28 mars 2027. Les châteaux et parcs organisent de grandes chasses aux œufs pour les petits.",
+   "tip": "Les réservations ouvrent en général début mars.",
+   "url": "https://www.sortiraparis.com/en/child-and-family/guides/39312-easter-holidays-2027-what-to-do-with-the-kids-in-paris-and-ile-de-france"
+  },
+  {
+   "id": "philharmonie",
+   "title": "Petit Grand Festival",
+   "from": "2027-04-03",
+   "to": "2027-04-04",
+   "month": "2027-04",
+   "where": "Philharmonie de Paris, Paris 19e",
+   "age": "Famille (âge par spectacle)",
+   "price": "Petits prix",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Week-end de concerts et ateliers pour enfants au début des vacances de printemps.",
+   "tip": "Vérifier l'âge conseillé de chaque séance, certaines sont pour les 3-5 ans.",
+   "url": "https://philharmoniedeparis.fr"
+  },
+  {
+   "id": "thoiry-safari",
+   "title": "Safari de Thoiry en voiture",
+   "from": null,
+   "to": null,
+   "month": "2027-04",
+   "where": "Thoiry (78)",
+   "age": "Tout âge",
+   "price": "Billet journée",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Les animaux passent à côté de la voiture, et au printemps il y a souvent des bébés. Vacances de printemps du 3 au 19 avril.",
+   "tip": "Inutile si vous êtes déjà allés à Thoiry en février pour les Lumières Sauvages avec le billet journée.",
+   "url": "https://www.thoiry.net",
+   "anytime": true
+  },
+  {
+   "id": "noe",
+   "title": "Le Monde de Noé",
+   "from": null,
+   "to": null,
+   "month": "2027-04",
+   "where": "Porte Dauphine (16e) ou Montparnasse (14e)",
+   "age": "Dès 1 an (billet Explorateur après 4 ans)",
+   "price": "Environ 26 € par personne",
+   "tags": [
+    "interieur"
+   ],
+   "why": "Ferme immersive en intérieur : on nourrit et caresse lapins, chèvres, cochons. Une fois 4 ans, il passe au parcours « Explorateur » de 1 h 30.",
+   "tip": "Bien pour un jour de pluie pendant les vacances.",
+   "url": "https://www.lemondedenoe.fr",
+   "anytime": true
+  },
+  {
+   "id": "foiretrone",
+   "title": "La Foire du Trône",
+   "from": null,
+   "to": null,
+   "month": "2027-04",
+   "where": "Pelouse de Reuilly, Paris 12e",
+   "age": "Tout âge",
+   "price": "Entrée libre, manèges payants",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "La grande fête foraine de printemps, avec un coin de manèges pour les petits.",
+   "tip": "Avril-mai, dates 2027 à confirmer. Y aller l'après-midi, le soir c'est pour les grands.",
+   "url": "https://www.foiredutrone.com"
+  },
+  {
+   "id": "versailles",
+   "title": "Les Grandes Eaux musicales de Versailles",
+   "from": null,
+   "to": null,
+   "month": "2027-05",
+   "where": "Jardins du Château de Versailles (78)",
+   "age": "Tout âge",
+   "price": "Payant, gratuit pour les tout-petits (à vérifier sur le site)",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Toutes les fontaines en marche avec de la musique, de bosquet en bosquet. On pique-nique au Grand Canal et on loue une barque.",
+   "tip": "Les week-ends d'avril à octobre (dates 2027 à confirmer). Prendre la poussette, c'est très grand.",
+   "url": "https://www.sortiraparis.com/arts-culture/balades/articles/50910-les-grandes-eaux-musicales-du-chateau-de-versailles-2024-une-balade-poetique-a-ne-pas-manquer"
+  },
+  {
+   "id": "breteuil",
+   "title": "Château de Breteuil et ses contes de Perrault",
+   "from": null,
+   "to": null,
+   "month": "2027-05",
+   "where": "Choisel, vallée de Chevreuse (78)",
+   "age": "Tout âge",
+   "price": "Prix sur le site",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Le Petit Chaperon rouge, le Chat botté, Cendrillon... mis en scène avec des personnages de cire dans le château et le parc. Jeu de piste et grands jardins.",
+   "tip": "Ouvert tous les jours d'avril à octobre.",
+   "url": "https://www.breteuil.fr"
+  },
+  {
+   "id": "nuitmusees",
+   "title": "La Nuit européenne des musées",
+   "from": null,
+   "to": null,
+   "month": "2027-05",
+   "where": "Partout à Paris",
+   "age": "Tout âge",
+   "price": "Gratuit",
+   "tags": [
+    "interieur",
+    "gratuit",
+    "soir"
+   ],
+   "why": "Musées gratuits le soir, avec visites à la lampe et animations enfants. Parfait au Muséum ou au musée des Arts et Métiers.",
+   "tip": "Un samedi mi-mai. Commencer dès 18 h et rentrer tôt.",
+   "url": "https://nuitdesmusees.culture.gouv.fr"
+  },
+  {
+   "id": "gally",
+   "title": "La Ferme de Gally",
+   "from": null,
+   "to": null,
+   "month": "2027-05",
+   "where": "Saint-Cyr-l'École (78), à côté de Versailles",
+   "age": "Tout âge",
+   "price": "Prix sur le site",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Vraie ferme pédagogique : on donne à manger aux animaux, on fait le tour en tracteur, et il y a une cueillette juste à côté.",
+   "tip": "À coupler avec les Grandes Eaux de Versailles le même week-end.",
+   "url": "https://www.ferme.gally.com",
+   "anytime": true
+  },
+  {
+   "id": "cueillette",
+   "title": "Cueillette de fraises",
+   "from": null,
+   "to": null,
+   "month": "2027-06",
+   "where": "Cueillette de Cergy (95) ou de Torfou (91)",
+   "age": "Tout âge",
+   "price": "Au poids",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Il cueille et mange ses fraises lui-même. Une sortie simple qui marque beaucoup à 4 ans.",
+   "tip": "Fraises de mi-mai à fin juin, venir le matin.",
+   "url": "https://www.chapeaudepaille.fr"
+  },
+  {
+   "id": "franceminiature",
+   "title": "France Miniature en journée",
+   "from": null,
+   "to": null,
+   "month": "2027-06",
+   "where": "Élancourt (78)",
+   "age": "Tout âge",
+   "price": "Billetterie en ligne",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Le parc des 117 monuments en miniature, avec quelques attractions pour petits. Plus agréable au printemps qu'en plein été.",
+   "tip": "Saison de fin mars à début novembre.",
+   "url": "https://www.franceminiature.fr"
+  },
+  {
+   "id": "disneyland",
+   "title": "Disneyland Paris",
+   "from": null,
+   "to": null,
+   "month": "2027-06",
+   "where": "Marne-la-Vallée (77)",
+   "age": "Tout âge, idéal 4-8 ans",
+   "price": "Tarif enfant (3-11 ans)",
+   "tags": [
+    "exterieur"
+   ],
+   "top": true,
+   "why": "À 4 ans, il est assez grand pour en profiter et encore assez petit pour y croire totalement. Fantasyland est fait pour son âge.",
+   "tip": "Un jour de semaine en juin, avant les vacances, pour moins attendre.",
+   "url": "https://www.disneylandparis.com",
+   "anytime": true
+  },
+  {
+   "id": "fetemusique",
+   "title": "Fête de la musique",
+   "from": null,
+   "to": null,
+   "month": "2027-06",
+   "where": "Partout",
+   "age": "Tout âge",
+   "price": "Gratuit",
+   "tags": [
+    "exterieur",
+    "gratuit"
+   ],
+   "why": "Le 21 juin. Beaucoup de conservatoires et de squares programment des concerts pour enfants l'après-midi.",
+   "tip": "Lundi 21 juin 2027. Viser les concerts de 16 h-19 h.",
+   "url": "https://fetedelamusique.culture.gouv.fr"
+  },
+  {
+   "id": "accro",
+   "title": "Accrobranche Évasion Verte",
+   "from": null,
+   "to": null,
+   "month": "2027-07",
+   "where": "Parc Floral, Paris 12e",
+   "age": "Parcours dès 3 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Premiers parcours dans les arbres, très bas et sécurisés. Le Parc Floral a aussi une grande aire de jeux.",
+   "tip": "",
+   "url": "https://www.sortiraparis.com/en/child-and-family/guides/306894-our-10-ideas-for-outings-with-the-kids-in-paris-and-the-ile-de-france-region",
+   "anytime": true
+  },
+  {
+   "id": "asterix",
+   "title": "Parc Astérix, côté petits",
+   "from": null,
+   "to": null,
+   "month": "2027-07",
+   "where": "Plailly (60)",
+   "age": "Plusieurs zones pour les petits",
+   "price": "Billetterie en ligne",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Beaucoup d'attractions à sa taille (dont la Forêt d'Idéfix) et des spectacles. Plus petit et moins fatigant que Disney.",
+   "tip": "Vérifier les tailles minimales avant d'y aller pour éviter les déceptions.",
+   "url": "https://www.parcasterix.fr"
+  },
+  {
+   "id": "pompiers",
+   "title": "Défilé du 14 Juillet",
+   "from": null,
+   "to": null,
+   "month": "2027-07",
+   "where": "Champs-Élysées, Paris 8e",
+   "age": "Tout âge",
+   "price": "Gratuit",
+   "tags": [
+    "exterieur",
+    "gratuit"
+   ],
+   "why": "Le matin du 14 juillet : avions de la Patrouille de France, hélicoptères, chars, chevaux et camions de pompiers. Les avions se voient aussi très bien depuis l'ouest de Paris sans aller sur les Champs.",
+   "tip": "Arriver tôt, et prévoir un casque anti-bruit. Le feu d'artifice du soir est trop tard et trop bondé à cet âge.",
+   "url": "https://www.sortiraparis.com/sv/familjefamilj/articles/323411-vad-gora-i-paris-med-barnen-i-juli-2027-de-basta-utflykterna-for-familjer"
+  },
+  {
+   "id": "ileloisirs",
+   "title": "Plage à l'île de loisirs",
+   "from": null,
+   "to": null,
+   "month": "2027-07",
+   "where": "Cergy (95), Jablines (77) ou Val de Seine (78)",
+   "age": "Tout âge",
+   "price": "Quelques euros",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Plage de sable, baignade surveillée et jeux pour enfants, à moins d'une heure de Paris. Une vraie journée de vacances.",
+   "tip": "Venir avant 11 h les week-ends de canicule.",
+   "url": "https://www.iledeloisirs.fr"
+  },
+  {
+   "id": "parisplages",
+   "title": "Paris Plages",
+   "from": null,
+   "to": null,
+   "month": "2027-08",
+   "where": "Bassin de la Villette (19e) et quais de Seine",
+   "age": "Tout âge",
+   "price": "Gratuit",
+   "tags": [
+    "exterieur",
+    "gratuit"
+   ],
+   "why": "Sable, jeux d'eau, baignade surveillée au bassin de la Villette et ateliers gratuits.",
+   "tip": "Dates 2027 annoncées en juin, en général de mi-juillet à fin août.",
+   "url": "https://www.paris.fr"
+  },
+  {
+   "id": "batobus",
+   "title": "Balade en bateau sur la Seine",
+   "from": null,
+   "to": null,
+   "month": "2027-08",
+   "where": "Départ tour Eiffel ou Notre-Dame",
+   "age": "Tout âge",
+   "price": "Prix sur le site",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Voir Paris depuis l'eau, passer sous les ponts. 1 h, parfait pour un dimanche d'été.",
+   "tip": "Une croisière d'une heure suffit à cet âge.",
+   "url": "https://www.batobus.com",
+   "anytime": true
+  },
+  {
+   "id": "nuitetoiles",
+   "title": "La Nuit des étoiles",
+   "from": null,
+   "to": null,
+   "month": "2027-08",
+   "where": "Parcs et observatoires d'Île-de-France",
+   "age": "Tout âge",
+   "price": "Gratuit",
+   "tags": [
+    "exterieur",
+    "gratuit",
+    "soir"
+   ],
+   "why": "Regarder la Lune et les planètes dans un vrai télescope avec des astronomes amateurs.",
+   "tip": "Début août. Attention, la nuit ne tombe que vers 21 h 30 : à garder pour un soir de vacances où il peut se coucher tard.",
+   "url": "https://www.afastronomie.fr/les-nuits-des-etoiles"
+  },
+  {
+   "id": "rentree-ferme",
+   "title": "Ferme de Paris",
+   "from": null,
+   "to": null,
+   "month": "2027-09",
+   "where": "Bois de Vincennes, Paris 12e",
+   "age": "Tout âge",
+   "price": "Gratuit",
+   "tags": [
+    "exterieur",
+    "gratuit"
+   ],
+   "why": "Vraie ferme gratuite de la Ville de Paris : vaches, cochons, potager. Une sortie douce pour le premier week-end après la rentrée.",
+   "tip": "Ouvert le week-end, horaires réduits l'hiver.",
+   "url": "https://www.paris.fr",
+   "anytime": true
+  },
+  {
+   "id": "patrimoine",
+   "title": "Journées du patrimoine",
+   "from": null,
+   "to": null,
+   "month": "2027-09",
+   "where": "Partout à Paris",
+   "age": "Tout âge",
+   "price": "Gratuit",
+   "tags": [
+    "interieur",
+    "exterieur",
+    "gratuit"
+   ],
+   "why": "Des lieux fermés le reste de l'année ouvrent leurs portes : dépôts de bus et de métro, casernes, ateliers. Choisir ce qui roule ou fait du bruit.",
+   "tip": "Troisième week-end de septembre. Programme publié fin août.",
+   "url": "https://journeesdupatrimoine.culture.gouv.fr"
+  },
+  {
+   "id": "fetescience",
+   "title": "Fête de la science",
+   "from": null,
+   "to": null,
+   "month": "2027-10",
+   "where": "Partout en Île-de-France (villages des sciences)",
+   "age": "Ateliers dès 3-4 ans",
+   "price": "Gratuit",
+   "tags": [
+    "interieur",
+    "gratuit",
+    "antony"
+   ],
+   "why": "Ateliers d'expériences gratuits dans les musées et universités. Il aura presque 5 ans, l'âge où « faire des expériences » devient passionnant.",
+   "tip": "Début octobre, programme publié en septembre. À Antony, elle a lieu à l'Espace Vasarely, avec des lectures pour les 4-7 ans.",
+   "url": "https://www.fetedelascience.fr"
+  },
+  {
+   "id": "lumieres27",
+   "title": "Les nouveaux parcours lumineux 2027-2028",
+   "from": null,
+   "to": null,
+   "month": "2027-10",
+   "where": "Thoiry, Jardin d'Acclimatation, Parc Floral, Jardin des Plantes",
+   "age": "Tout âge",
+   "price": "À annoncer",
+   "tags": [
+    "exterieur",
+    "soir"
+   ],
+   "why": "Les festivals de lumière reviennent chaque hiver avec un nouveau thème. Dates annoncées en général en octobre.",
+   "tip": "",
+   "url": "https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/guides/180840-light-festivals-2026-2027-the-stunning-light-trails-to-see-in-paris-and-ile-de-france"
+  },
+  {
+   "id": "halloween",
+   "title": "Halloween au Jardin d'Acclimatation ou à Disneyland",
+   "from": null,
+   "to": null,
+   "month": "2027-10",
+   "where": "Paris 16e ou Marne-la-Vallée",
+   "age": "Tout âge",
+   "price": "Selon le lieu",
+   "tags": [
+    "exterieur"
+   ],
+   "why": "Citrouilles, déguisements et parades version gentille. Il aura presque 5 ans et adorera se déguiser.",
+   "tip": "Fin octobre, pendant les vacances de la Toussaint.",
+   "url": "https://www.jardindacclimatation.fr"
+  },
+  {
+   "id": "village-noel-antony",
+   "title": "Village de Noël d'Antony",
+   "from": null,
+   "to": null,
+   "month": "2026-12",
+   "where": "Place Patrick-Devedjian, Antony",
+   "age": "Tout âge",
+   "price": "Gratuit",
+   "tags": [
+    "exterieur",
+    "gratuit",
+    "antony"
+   ],
+   "why": "Chalets, et le week-end des animations pour les petits. L'an dernier : petit train, Père Noël et ses lutins, maquillage et sculpteur de ballons.",
+   "tip": "L'agenda en ligne de la Ville l'annonce maintenant du 11 au 20 décembre 2026, mais la page détaillée n'est pas lisible : horaires et animations à vérifier sur le site de la Ville.",
+   "url": "https://www.ville-antony.fr/tous-les-evenements"
+  },
+  {
+   "id": "petitstouts",
+   "title": "Les Petits Touts (cirque d'objets)",
+   "from": "2027-03-04",
+   "to": "2027-03-06",
+   "month": "2027-03",
+   "where": "Théâtre La Piscine, Châtenay-Malabry (L'Azimut)",
+   "age": "Dès 4 ans",
+   "price": "7 €",
+   "tags": [
+    "interieur",
+    "antony",
+    "spectacle"
+   ],
+   "why": "Un naufragé seul sur son île invente un petit cirque poétique, sans paroles, avec des objets trouvés. 45 minutes.",
+   "tip": "Séance famille le samedi 6 mars à 16 h. Aussi jeudi 4 à 10 h et vendredi 5 à 10 h et 15 h (séances scolaires ouvertes à tous).",
+   "url": "https://l-azimut.fr/evenements/les-petits-touts/",
+   "top": true
+  },
+  {
+   "id": "carnaval-animaux",
+   "title": "Le Carnaval des animaux et le Carnav'Jazz",
+   "from": "2027-03-14",
+   "to": "2027-03-14",
+   "month": "2027-03",
+   "where": "Théâtre La Piscine, Châtenay-Malabry (L'Azimut)",
+   "age": "Tout public",
+   "price": "23 € concert et brunch, 17 € pour les moins de 30 ans",
+   "tags": [
+    "interieur",
+    "antony",
+    "spectacle"
+   ],
+   "why": "Une douzaine de musiciens jouent le Carnaval des animaux de Saint-Saëns mêlé à du jazz. 45 minutes de musique, puis un brunch.",
+   "tip": "Dimanche 14 mars à 11 h. Pas de tarif enfant indiqué : à vérifier à la réservation.",
+   "url": "https://l-azimut.fr/evenements/le-carnaval-des-animaux-et-le-carnavjazz/"
+  },
+  {
+   "id": "dansnosbras",
+   "title": "Dans Nos Bras (cirque dès 3 ans)",
+   "from": "2027-04-22",
+   "to": "2027-04-24",
+   "month": "2027-04",
+   "where": "Théâtre Firmin Gémier / Patrick Devedjian, Antony (L'Azimut)",
+   "age": "Dès 3 ans",
+   "price": "7 €",
+   "tags": [
+    "interieur",
+    "antony",
+    "spectacle"
+   ],
+   "why": "Du cirque à hauteur d'enfant : portés acrobatiques, danse et musique en direct autour des jeux de l'enfance. 45 minutes.",
+   "tip": "Séance famille le samedi 24 avril à 16 h. Aussi jeudi 22 à 9 h 30 (séance scolaire ouverte à tous).",
+   "url": "https://l-azimut.fr/evenements/dans-nos-bras/",
+   "top": true
+  },
+  {
+   "id": "pierreloup",
+   "title": "Pierre et le Loup et Ma mère l'Oye",
+   "from": "2027-05-23",
+   "to": "2027-05-23",
+   "month": "2027-05",
+   "where": "Théâtre Firmin Gémier / Patrick Devedjian, Antony (L'Azimut)",
+   "age": "Tout public",
+   "price": "11 € jusqu'à 10 ans, 22 € adulte",
+   "tags": [
+    "interieur",
+    "antony",
+    "spectacle"
+   ],
+   "why": "Concert en famille de l'orchestre Les Siècles : Prokofiev et Ravel, avec un dessinateur qui illustre la musique en direct. 55 minutes.",
+   "tip": "Dimanche 23 mai à 16 h.",
+   "url": "https://l-azimut.fr/evenements/pierre-et-le-loup-ma-mere-loye/",
+   "top": true
+  },
+  {
+   "id": "pepito",
+   "title": "Pépito Petit bateau",
+   "from": null,
+   "to": "2026-12-27",
+   "month": "2026-11",
+   "where": "Le Lucernaire, Paris 6e",
+   "age": "3-6 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Petite pièce de 45 minutes pour les 3-6 ans, dans un théâtre à taille humaine.",
+   "tip": "Jours et horaires des séances sur la fiche.",
+   "url": "https://www.familinparis.fr/spectacle-enfant-pepito-petit-bateau-essaion-paris/"
+  },
+  {
+   "id": "michka",
+   "title": "Michka",
+   "from": null,
+   "to": "2027-01-03",
+   "month": "2026-12",
+   "where": "À la Folie Théâtre, Paris 11e",
+   "age": "3-8 ans",
+   "price": "Dès 14 €",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Le conte de Noël de l'ours en peluche Michka, en 45 minutes.",
+   "tip": "Jours et horaires des séances sur la fiche.",
+   "url": "https://www.familinparis.fr/michka-theatre-lucernaire/"
+  },
+  {
+   "id": "perenoel-marigny",
+   "title": "Au Pays du Père Noël",
+   "from": null,
+   "to": "2026-12-29",
+   "month": "2026-12",
+   "where": "Théâtre Marigny, Paris 8e",
+   "age": "3-12 ans",
+   "price": "Dès 28 €",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Grand spectacle de Noël d'1 h 15 dans un beau théâtre des Champs-Élysées.",
+   "tip": "Jours et horaires des séances sur la fiche.",
+   "url": "https://www.familinparis.fr/au-pays-du-pere-noel-theatre-enfant/"
+  },
+  {
+   "id": "simon",
+   "title": "Simon, Super Lapin",
+   "from": "2026-12-26",
+   "to": "2027-01-03",
+   "month": "2026-12",
+   "where": "Casino de Paris, Paris 9e",
+   "age": "Dès 2 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Le spectacle musical du lapin des livres « Simon ». 1 h 20, pendant les vacances de Noël.",
+   "tip": "À choisir s'il connaît les albums ou le dessin animé.",
+   "url": "https://www.familinparis.fr/simon-super-lapin-spectacle-musical-pour-enfant/"
+  },
+  {
+   "id": "gustave",
+   "title": "Gustave au royaume des percussions",
+   "from": "2027-01-17",
+   "to": "2027-01-17",
+   "month": "2027-01",
+   "where": "Opéra de Massy (91)",
+   "age": "Dès 3 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "antony"
+   ],
+   "why": "Spectacle musical autour des percussions, à 10 minutes d'Antony.",
+   "tip": "Dimanche 17 janvier 2027. Horaire non affiché sur la billetterie : à vérifier.",
+   "url": "https://billetterie.opera-massy.com/list/events"
+  },
+  {
+   "id": "loup",
+   "title": "Le Loup est revenu",
+   "from": null,
+   "to": "2027-03-21",
+   "month": "2027-02",
+   "where": "La Scène Parisienne, Paris 9e",
+   "age": "3-10 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "L'album de Geoffroy de Pennart sur scène : le loup, les trois petits cochons, le Petit Chaperon rouge. 55 minutes.",
+   "tip": "Jours et horaires des séances sur la fiche.",
+   "url": "https://www.familinparis.fr/le-loup-est-revenu/",
+   "top": true
+  },
+  {
+   "id": "pinocchio",
+   "title": "Les Aventures de Pinocchio",
+   "from": null,
+   "to": "2027-05-30",
+   "month": "2027-03",
+   "where": "Théâtre des Mathurins, Paris 8e",
+   "age": "Dès 3 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Pinocchio en comédie musicale. 1 h 20, donc plutôt quand il aura bien 4 ans.",
+   "tip": "Jours et horaires des séances sur la fiche.",
+   "url": "https://www.familinparis.fr/spectacle-enfant-les-aventures-de-pinocchio/"
+  },
+  {
+   "id": "blancheneige",
+   "title": "Blanche-Neige et les 7 nains",
+   "from": null,
+   "to": "2027-05-30",
+   "month": "2027-04",
+   "where": "Théâtre de la Gaîté Montparnasse, Paris 14e",
+   "age": "Dès 3 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Le conte en spectacle musical, 1 h 15. Facile d'accès depuis Antony par le RER B puis la ligne 4 ou 6.",
+   "tip": "Jours et horaires des séances sur la fiche.",
+   "url": "https://www.familinparis.fr/spectacle-musical-blanche-neige-paris/"
+  },
+  {
+   "id": "ronces",
+   "title": "Ronces (danse)",
+   "from": "2027-04-25",
+   "to": "2027-04-25",
+   "month": "2027-04",
+   "where": "Les Gémeaux, Sceaux (92)",
+   "age": "Dès 4 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "antony"
+   ],
+   "why": "Spectacle de danse jeune public à la scène nationale de Sceaux. Un atelier danse parents-enfants a lieu la veille, le 24 avril.",
+   "tip": "Horaire et prix non affichés dans le programme : voir la fiche.",
+   "url": "https://www.lesgemeaux.com/spectacles/ronces/"
+  },
+  {
+   "id": "chevaliers",
+   "title": "Chevaliers, princesses et dragon",
+   "from": null,
+   "to": "2027-05-30",
+   "month": "2027-05",
+   "where": "Théâtre des Mathurins, Paris 8e",
+   "age": "4-8 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Une aventure de chevaliers avec dragon, 1 h 15. À faire après ses 4 ans.",
+   "tip": "Jours et horaires des séances sur la fiche.",
+   "url": "https://www.familinparis.fr/chevaliers-theatre-jeune-public/"
+  },
+  {
+   "id": "blancneige-gemeaux",
+   "title": "Blanc comme Neige (marionnettes)",
+   "from": "2027-05-23",
+   "to": "2027-05-23",
+   "month": "2027-05",
+   "where": "Les Gémeaux, Sceaux (92)",
+   "age": "Dès 3 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "antony"
+   ],
+   "why": "Théâtre de marionnettes, avec un atelier découverte de la marionnette le même jour.",
+   "tip": "Dimanche 23 mai, le même jour que Pierre et le Loup à Antony (16 h) : vérifier l'horaire pour choisir ou enchaîner.",
+   "url": "https://www.lesgemeaux.com/spectacles/blanc-comme-neige/"
+  },
+  {
+   "id": "petitsclassiques",
+   "title": "Mes petits classiques",
+   "from": null,
+   "to": "2027-06-27",
+   "month": "2027-06",
+   "where": "Théâtre La Boussole, Paris 10e",
+   "age": "4-8 ans",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Spectacle musical d'une heure pour découvrir la musique classique.",
+   "tip": "Jours et horaires des séances sur la fiche.",
+   "url": "https://www.familinparis.fr/mes-petits-classiques-spectacle-musical-enfant/"
+  },
+  {
+   "id": "select-gruffalo",
+   "title": "Ciné-goûter : Gruffalo, de père en fils",
+   "from": "2026-12-09",
+   "to": "2026-12-09",
+   "month": "2026-12",
+   "where": "Cinéma Le Sélect, 10 av. de la Division Leclerc, Antony",
+   "age": "Conseillé dès 4 ans (Ntwan aura presque 4 ans)",
+   "price": "Tarifs habituels : enfant 5 €, adulte 9 € (réduit 7,5 €). Goûter offert aux enfants",
+   "tags": [
+    "interieur",
+    "antony"
+   ],
+   "why": "Deux courts métrages d'animation tirés des albums de Julia Donaldson : Le Gruffalo et Le Petit Gruffalo, 53 minutes en tout, en VF. Format court, idéal pour une des premières séances de cinéma. La séance est suivie d'un goûter offert.",
+   "tip": "Une seule séance : mercredi 9 décembre à 14h. Réserver sur le site du Sélect. Si l'histoire du Gruffalo lui est déjà familière (album), il suivra encore mieux.",
+   "url": "https://www.leselect.ville-antony.fr/events/88663-cine-gouter-gruffalo-de-pere-en-fils/"
+  },
+  {
+   "id": "select-cineconcert",
+   "title": "Ciné-concert de Noël : Le Monde à l'envers",
+   "from": "2026-12-22",
+   "to": "2026-12-22",
+   "month": "2026-12",
+   "where": "Cinéma Le Sélect, 10 av. de la Division Leclerc, Antony",
+   "age": "Conseillé dès 3 ans",
+   "price": "Tarifs habituels : enfant 5 €, adulte 9 € (réduit 7,5 €)",
+   "tags": [
+    "interieur",
+    "antony",
+    "spectacle"
+   ],
+   "why": "Le film est accompagné en direct au piano par Cyrille Aufaure. Une première rencontre avec la musique live, pendant les vacances de Noël, à deux pas de la maison.",
+   "tip": "Une seule séance : mardi 22 décembre à 10h30. Le cinéma n'indique pas la durée. Réserver sur le site du Sélect.",
+   "url": "https://www.leselect.ville-antony.fr/events/88442-cine-concert-le-monde-a-lenvers/"
+  },
+  {
+   "id": "ernest-noel",
+   "title": "Le Noël d'Ernest et Célestine",
+   "from": "2026-11-25",
+   "to": null,
+   "month": "2026-12",
+   "where": "Près d'Antony : Rex (Châtenay-Malabry), Trianon (Sceaux), CinéMassy. À Paris 14e : Chaplin Denfert, 7 Parnassiens, L'Entrepôt",
+   "age": "Conseillé dès 4 ans (Ntwan aura presque 4 ans)",
+   "price": "Prix sur le site du cinéma",
+   "tags": [
+    "interieur",
+    "antony"
+   ],
+   "why": "Six courts métrages d'animation (1h11 en tout) : Ernest l'ours et Célestine la souris préparent Noël. Des histoires douces sur l'amitié, la musique et les traditions de fin d'année. Le format en petites histoires aide un enfant de cet âge à tenir jusqu'au bout.",
+   "tip": "Sorti le 25 novembre. Toujours à l'affiche la semaine du 14 décembre au Rex, au Trianon et à CinéMassy ; horaires à vérifier sur le site du cinéma. Pas au Sélect d'Antony.",
+   "url": "https://www.offi.fr/cinema/evenement/le-noel-dernest-et-celestine-108441.html"
+  },
+  {
+   "id": "asso-eveil-musical",
+   "title": "Éveil musical petite et moyenne section",
+   "from": "2026-12-19",
+   "to": "2026-12-19",
+   "month": "2026-12",
+   "where": "Des Familles et des Liens, 116 rue des Rabats, Antony",
+   "age": "Petite et moyenne section",
+   "price": "Prix sur le site",
+   "tags": [
+    "interieur",
+    "antony"
+   ],
+   "why": "Atelier d’éveil musical pour la petite et la moyenne section (Ntwan est en petite section), à côté de la maison, le premier samedi des vacances.",
+   "tip": "Samedi 19 décembre, deux créneaux : 10h15 ou 11h15. Inscription sur le site de l'association.",
+   "url": "https://desfamillesetdesliens.fr/event/les-samedis-en-musique-eveil-musical-ps-ms-10h15-ou-11h15-9/"
+  },
+  {
+   "id": "peterpan-bobino",
+   "title": "Peter Pan, le spectacle musical",
+   "from": "2026-10-03",
+   "to": "2027-01-30",
+   "month": "2027-01",
+   "where": "Bobino, rue de la Gaîté, Paris 14e",
+   "age": "Dès 3 ans",
+   "price": "De 18,20 à 45 € (Offi)",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Comédie musicale tirée du conte de Peter Pan, conseillée dès 3 ans. Bobino est à 25 minutes d'Antony par le RER B (Denfert-Rochereau).",
+   "tip": "Dernières représentations fin janvier : bien pour fêter ses 4 ans.",
+   "url": "https://www.offi.fr/enfants/bobino-3428/peter-pan-le-spectacle-musical-85256.html"
+  },
+  {
+   "id": "pocahontas-gaite",
+   "title": "Pocahontas, le musical",
+   "from": "2026-09-19",
+   "to": "2027-05-30",
+   "month": "2027-02",
+   "where": "Théâtre de la Gaîté Rive Gauche, Paris 14e",
+   "age": "Dès 3 ans",
+   "price": "De 19,50 à 36,50 € (Offi)",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Spectacle musical d'après l'histoire de Pocahontas, conseillé dès 3 ans, dans le théâtre du Grrôle de Noël.",
+   "tip": "Joué jusqu'à fin mai : à garder pour un mercredi ou les vacances d'hiver.",
+   "url": "https://www.offi.fr/enfants/theatre-rive-gauche-3077/pocahontas-le-musical-101276.html"
+  },
+  {
+   "id": "belleaubois-gaite",
+   "title": "La Belle au bois dormant, le spectacle musical",
+   "from": "2026-10-03",
+   "to": "2027-05-09",
+   "month": "2027-03",
+   "where": "Théâtre de la Gaîté Rive Gauche, Paris 14e",
+   "age": "Dès 3 ans",
+   "price": "De 19,50 à 36,50 € (Offi)",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Le conte de la Belle au bois dormant en spectacle musical, conseillé dès 3 ans.",
+   "tip": "Joué jusqu'au 9 mai. Même théâtre que Pocahontas : on peut faire l'un puis l'autre.",
+   "url": "https://www.offi.fr/enfants/theatre-rive-gauche-3077/la-belle-au-bois-dormant-le-spectacle-musical-107532.html"
+  }
+ ],
+ "always": [
+  {
+   "id": "a-ant-azimut",
+   "cat": "À Antony, près de la maison",
+   "title": "Théâtre d'Antony (L'Azimut)",
+   "where": "Théâtre Firmin Gémier / Patrick Devedjian et Espace Cirque (Antony), La Piscine (Châtenay-Malabry)",
+   "why": "Le théâtre d'Antony programme chaque saison quelques spectacles pour les petits à 7 €. Cette saison : « Les Petits Touts » en mars, « Dans Nos Bras » en avril et « Pierre et le Loup » en mai, tous dans le planning.",
+   "tip": "Le cirque sous chapiteau (Espace Cirque d'Antony) est conseillé à partir de 6 ans cette saison.",
+   "tags": [
+    "interieur",
+    "antony"
+   ],
+   "url": "https://l-azimut.fr/evenements/"
+  },
+  {
+   "id": "a-ant-asso",
+   "cat": "À Antony, près de la maison",
+   "title": "Association Des Familles et des Liens",
+   "where": "116 rue des Rabats, Antony",
+   "why": "Chaque semaine : éveil musical pour les petite et moyenne sections le samedi (10 h 15 ou 11 h 15), atelier créativité en famille le mercredi de 9 h 30 à 11 h, jeux libres le mercredi de 15 h à 18 h. L'association vend aussi des places pour des spectacles locaux.",
+   "tip": "Adhésion de 10 € par an et par famille. Le prix de chaque atelier n'est pas affiché : voir le calendrier du site.",
+   "tags": [
+    "interieur",
+    "antony"
+   ],
+   "url": "https://desfamillesetdesliens.fr/events/"
+  },
+  {
+   "id": "a-ant-histoires",
+   "cat": "À Antony, près de la maison",
+   "title": "Histoires et contes dans les médiathèques d'Antony",
+   "where": "Médiathèques Anne-Fontaine et Arthur-Rimbaud, Espace La Fontaine",
+   "why": "Plusieurs rendez-vous par mois : « Contes et histoires » pour les 8 mois-4 ans (un samedi à 10 h), puis dès ses 4 ans « C'est l'heure des histoires » pour les 4-7 ans (le mercredi à 11 h) et « Histoires à gogo ». Aussi des ateliers parents-enfants.",
+   "tip": "Certains rendez-vous sont sur inscription. Les dates du mois sont dans l'agenda de la Ville.",
+   "tags": [
+    "interieur",
+    "antony"
+   ],
+   "url": "https://www.ville-antony.fr/tous-les-evenements"
+  },
+  {
+   "id": "a-ant-select",
+   "cat": "À Antony, près de la maison",
+   "title": "Cinéma Le Sélect",
+   "where": "Antony centre",
+   "why": "Le cinéma municipal d'Antony programme des ciné-goûters, des ciné-concerts et des films jeune public. Pratique pour une première séance sans aller à Paris. Les séances spéciales datées sont dans le planning.",
+   "tip": "Enfant 5 €, adulte 9 €. Nouvelles séances chaque mardi. Vérifier l'âge conseillé de chaque film.",
+   "tags": [
+    "interieur",
+    "antony"
+   ],
+   "url": "https://www.leselect.ville-antony.fr/evenements/"
+  },
+  {
+   "id": "a-ant-heller",
+   "cat": "À Antony, près de la maison",
+   "title": "Parc Heller",
+   "where": "Antony",
+   "why": "Grand parc avec aires de jeux et une petite ferme (chèvres, moutons, poules). La sortie facile d'une heure ou deux.",
+   "tip": "Horaires d'ouverture de la ferme à vérifier.",
+   "tags": [
+    "exterieur",
+    "gratuit",
+    "antony"
+   ],
+   "url": "https://www.ville-antony.fr"
+  },
+  {
+   "id": "a-ant-ateliers",
+   "cat": "À Antony, près de la maison",
+   "title": "Ateliers théâtre et création à Antony",
+   "where": "Les Échantillons (2 rue Bourgneuf) et Les Ateliers de l'Autruche (3 rue Pierre-et-Marie-Curie)",
+   "why": "Éveil théâtral pour les 3-6 ans aux Échantillons, et ateliers créatifs (peinture, modelage, couture) avec stages pendant les vacances aux Ateliers de l'Autruche.",
+   "tip": "Infos relevées sur un blog local : horaires et tarifs à vérifier auprès de chaque atelier.",
+   "tags": [
+    "interieur",
+    "antony"
+   ],
+   "url": "https://tetardetnenuphar.com/blog-activites-enfants-antony/"
+  },
+  {
+   "id": "a-arkose",
+   "cat": "À Antony, près de la maison",
+   "title": "Escalade à Arkose Massy",
+   "where": "4 rue Galvany, Massy (91)",
+   "why": "Salle d'escalade avec un espace enfants dès 2 ans, dont un château fort à grimper. Bien pour un jour de pluie.",
+   "tip": "Infos relevées sur un blog local : horaires et tarifs à vérifier.",
+   "tags": [
+    "interieur",
+    "antony"
+   ],
+   "url": "https://tetardetnenuphar.com/blog-activites-enfants-antony/"
+  },
+  {
+   "id": "a-acclim",
+   "title": "Jardin d'Acclimatation",
+   "where": "Bois de Boulogne, Paris 16e",
+   "why": "Une quarantaine de manèges à sa taille, ferme, volières, petite rivière enchantée.",
+   "tags": [
+    "exterieur"
+   ],
+   "url": "https://www.jardindacclimatation.fr",
+   "cat": "Animaux et manèges"
+  },
+  {
+   "id": "a-menagerie",
+   "title": "Ménagerie du Jardin des Plantes",
+   "where": "Paris 5e",
+   "why": "Petit zoo historique, à taille d'enfant : pandas roux, orangs-outans, chèvres. Faisable en 1 h 30.",
+   "tags": [
+    "exterieur"
+   ],
+   "url": "https://www.jardindesplantesdeparis.fr",
+   "cat": "Animaux et manèges"
+  },
+  {
+   "id": "a-palais",
+   "title": "Palais des enfants : « Transparence »",
+   "where": "Paris 8e",
+   "why": "Expo-jeu dès 2 ans, ouverte jusqu'au 29 août 2027. Bon plan pluie.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.paris.fr/pages/le-top-10-des-expos-a-decouvrir-en-famille-18743",
+   "cat": "Musées et expos pour petits"
+  },
+  {
+   "id": "a-aquarium",
+   "title": "Aquarium de Paris",
+   "where": "Trocadéro, Paris 16e",
+   "why": "Requins, méduses, bassin tactile. Expo « Molang » jusqu'au 3 janvier 2027.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.aquariumdeparis.com",
+   "cat": "Animaux et manèges"
+  },
+  {
+   "id": "a-kapla",
+   "title": "Centre Kapla",
+   "where": "Paris 11e",
+   "why": "Construire des tours géantes en planchettes de bois avec les animateurs. Dès 4 ans environ.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.kapla.com",
+   "cat": "Jeux au chaud"
+  },
+  {
+   "id": "a-guignol",
+   "title": "Guignol au Luxembourg ou au Champ-de-Mars",
+   "where": "Paris 6e et 7e",
+   "why": "Théâtre de marionnettes en plein air (abrité), 40 minutes, puis aire de jeux et voiliers du bassin.",
+   "tags": [
+    "exterieur",
+    "spectacle"
+   ],
+   "url": "https://www.paris.fr",
+   "cat": "Plein air"
+  },
+  {
+   "id": "a-paleo",
+   "cat": "Musées et expos pour petits",
+   "title": "Galerie de paléontologie",
+   "where": "Jardin des Plantes, Paris 5e",
+   "why": "Des centaines de squelettes, dont des dinosaures et un mammouth, dans une grande galerie à l'ancienne. Une heure suffit, et ça marque.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.jardindesplantesdeparis.fr"
+  },
+  {
+   "id": "a-serres",
+   "cat": "Musées et expos pour petits",
+   "title": "Grandes Serres du Jardin des Plantes",
+   "where": "Paris 5e",
+   "why": "Jungle tropicale avec cascade, au chaud même en hiver. À coupler avec la Ménagerie juste à côté.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.jardindesplantesdeparis.fr"
+  },
+  {
+   "id": "a-citeenfants",
+   "cat": "Musées et expos pour petits",
+   "title": "Cité des enfants 2-7 ans",
+   "where": "Cité des sciences, Paris 19e",
+   "why": "Le meilleur lieu de Paris à cet âge : jeux d'eau, chantier avec grues, ombres, maison. Séances de 1 h 30.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.cite-sciences.fr"
+  },
+  {
+   "id": "a-automates",
+   "cat": "Musées et expos pour petits",
+   "title": "Musée de la Magie et des Automates",
+   "where": "Marais, Paris 4e",
+   "why": "Automates qui bougent, illusions d'optique et petit spectacle de magie inclus dans la visite.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.museedelamagie.com"
+  },
+  {
+   "id": "a-bourget",
+   "cat": "Musées et expos pour petits",
+   "title": "Musée de l'Air et de l'Espace",
+   "where": "Le Bourget (93)",
+   "why": "Vrais avions géants, fusées et le Concorde, dans lesquels on peut parfois monter. Gratuit pour les enfants, à vérifier pour les adultes.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.museeairespace.fr"
+  },
+  {
+   "id": "a-cinema",
+   "cat": "Jeux au chaud",
+   "title": "Première séance de cinéma",
+   "where": "Studio des Ursulines (5e), Le Grand Rex (2e), cinémas de quartier",
+   "why": "Programmes de courts métrages de 40 minutes pour les 3-5 ans. Idéal pour une première fois au cinéma.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.paris.fr"
+  },
+  {
+   "id": "a-revopolie",
+   "cat": "Jeux au chaud",
+   "title": "Rêvopolie",
+   "where": "Paris 15e",
+   "why": "Parc de jeux d'imitation : il joue au boulanger, au docteur, au pompier dans une petite ville à sa taille. Séances de 2 h.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.sortiraparis.com/en/child-and-family/guides/306894-our-10-ideas-for-outings-with-the-kids-in-paris-and-the-ile-de-france-region"
+  },
+  {
+   "id": "a-seallife",
+   "cat": "Animaux et manèges",
+   "title": "Sea Life Paris",
+   "where": "Val d'Europe (77)",
+   "why": "Requins, raies et tunnel sous l'eau, dans un format plus petit et plus calme que l'Aquarium de Paris.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.visitsealife.com/paris"
+  },
+  {
+   "id": "a-chantilly",
+   "cat": "Animaux et manèges",
+   "title": "Grandes Écuries de Chantilly",
+   "where": "Chantilly (60)",
+   "why": "Musée du cheval avec démonstration de dressage, puis le parc du château pour courir et voir les kangourous.",
+   "tags": [
+    "interieur",
+    "exterieur"
+   ],
+   "url": "https://www.domainedechantilly.com"
+  },
+  {
+   "id": "a-poneys",
+   "cat": "Plein air",
+   "title": "Poneys et voiliers du Luxembourg",
+   "where": "Jardin du Luxembourg, Paris 6e",
+   "why": "Balade à poney, petits voiliers à pousser sur le bassin et grande aire de jeux. Le dimanche parisien par excellence.",
+   "tags": [
+    "exterieur"
+   ],
+   "url": "https://www.paris.fr"
+  },
+  {
+   "id": "a-villette",
+   "cat": "Plein air",
+   "title": "Jardins de la Villette",
+   "where": "Paris 19e",
+   "why": "Le Jardin du Dragon avec son toboggan géant, le Jardin des Vents, et beaucoup d'espace. Gratuit.",
+   "tags": [
+    "exterieur",
+    "gratuit"
+   ],
+   "url": "https://lavillette.com"
+  },
+  {
+   "id": "a-sceaux",
+   "cat": "Plein air",
+   "title": "Parc de Sceaux",
+   "where": "Sceaux (92), juste à côté d'Antony",
+   "why": "Immense parc avec grand canal, cascades et pelouses pour pique-niquer. Au printemps, les cerisiers en fleurs.",
+   "tags": [
+    "exterieur",
+    "gratuit",
+    "antony"
+   ],
+   "url": "https://domaine-de-sceaux.hauts-de-seine.fr"
+  },
+  {
+   "id": "a-bibli",
+   "cat": "Jeux au chaud",
+   "title": "L'heure du conte en bibliothèque",
+   "where": "Bibliothèques de la Ville de Paris",
+   "why": "Lectures d'albums pour les 3-6 ans le mercredi ou le samedi matin. Gratuit, et on repart avec des livres.",
+   "tags": [
+    "interieur",
+    "gratuit"
+   ],
+   "url": "https://bibliotheques.paris.fr"
+  },
+  {
+   "id": "a-metro",
+   "cat": "Jeux au chaud",
+   "title": "Balade en tête de métro ligne 14 ou en tramway",
+   "where": "Ligne 14 ou T3",
+   "why": "Le métro sans conducteur, assis tout devant comme un pilote. Une sortie au prix d'un ticket qui fait rêver à 4 ans.",
+   "tags": [
+    "interieur"
+   ],
+   "url": "https://www.ratp.fr"
+  },
+  {
+   "id": "a-arboretum",
+   "cat": "Plein air",
+   "title": "Arboretum de la Vallée-aux-Loups",
+   "where": "Châtenay-Malabry (92), à 10 minutes d'Antony",
+   "why": "Parc gratuit avec de très vieux arbres, dont un immense cèdre bleu pleureur sous lequel on peut passer, un étang et des canards.",
+   "tip": "",
+   "tags": [
+    "exterieur",
+    "gratuit",
+    "antony"
+   ],
+   "url": "https://www.hauts-de-seine.fr"
+  }
+ ],
+ "places": [
+  {
+   "id": "invalides",
+   "name": "Invalides et rue Saint-Dominique (7e)",
+   "map": "paris",
+   "lat": 48.8578,
+   "lon": 2.311,
+   "ids": [
+    "souris",
+    "playmobil"
+   ]
+  },
+  {
+   "id": "parcfloral",
+   "name": "Parc Floral (12e)",
+   "map": "paris",
+   "lat": 48.838,
+   "lon": 2.444,
+   "ids": [
+    "odyssee",
+    "accro"
+   ]
+  },
+  {
+   "id": "museeherbe",
+   "name": "Musée en Herbe (1er)",
+   "map": "paris",
+   "lat": 48.86,
+   "lon": 2.342,
+   "ids": [
+    "musee-herbe"
+   ]
+  },
+  {
+   "id": "acclim",
+   "name": "Jardin d'Acclimatation (16e)",
+   "map": "paris",
+   "lat": 48.878,
+   "lon": 2.264,
+   "ids": [
+    "lanternes",
+    "a-acclim",
+    "halloween"
+   ]
+  },
+  {
+   "id": "villette",
+   "name": "La Villette et Cité des sciences (19e)",
+   "map": "paris",
+   "lat": 48.8935,
+   "lon": 2.389,
+   "ids": [
+    "chiens",
+    "a-citeenfants",
+    "allebrilles",
+    "philharmonie",
+    "a-villette"
+   ]
+  },
+  {
+   "id": "bassinvillette",
+   "name": "Bassin de la Villette (19e)",
+   "map": "paris",
+   "lat": 48.886,
+   "lon": 2.373,
+   "ids": [
+    "parisplages"
+   ]
+  },
+  {
+   "id": "citroen",
+   "name": "Parc André-Citroën (15e)",
+   "map": "paris",
+   "lat": 48.841,
+   "lon": 2.275,
+   "ids": [
+    "feeries"
+   ]
+  },
+  {
+   "id": "gaite",
+   "name": "Théâtres de la rue de la Gaîté (14e)",
+   "map": "paris",
+   "lat": 48.8405,
+   "lon": 2.3235,
+   "ids": [
+    "grrole",
+    "blancheneige",
+    "peterpan-bobino",
+    "pocahontas-gaite",
+    "belleaubois-gaite"
+   ]
+  },
+  {
+   "id": "grandpalais",
+   "name": "Grand Palais et Théâtre Marigny (8e)",
+   "map": "paris",
+   "lat": 48.8661,
+   "lon": 2.3125,
+   "ids": [
+    "grandpalais",
+    "a-palais",
+    "perenoel-marigny"
+   ]
+  },
+  {
+   "id": "champs",
+   "name": "Champs-Élysées et rue de Berri (8e)",
+   "map": "paris",
+   "lat": 48.8722,
+   "lon": 2.304,
+   "ids": [
+    "fables",
+    "pompiers"
+   ]
+  },
+  {
+   "id": "artsforains",
+   "name": "Musée des Arts forains (12e)",
+   "map": "paris",
+   "lat": 48.833,
+   "lon": 2.389,
+   "ids": [
+    "artsforains"
+   ]
+  },
+  {
+   "id": "adidas",
+   "name": "Adidas Arena, Porte de la Chapelle (18e)",
+   "map": "paris",
+   "lat": 48.899,
+   "lon": 2.36,
+   "ids": [
+    "disneyice"
+   ]
+  },
+  {
+   "id": "mirokai",
+   "name": "Enchanted Tools (11e)",
+   "map": "paris",
+   "lat": 48.869,
+   "lon": 2.3725,
+   "ids": [
+    "mirokai"
+   ]
+  },
+  {
+   "id": "cirque",
+   "name": "Cirque d'Hiver et À la Folie Théâtre (11e)",
+   "map": "paris",
+   "lat": 48.863,
+   "lon": 2.3665,
+   "ids": [
+    "cirque",
+    "michka"
+   ]
+  },
+  {
+   "id": "chinois",
+   "name": "Quartier chinois (13e)",
+   "map": "paris",
+   "lat": 48.823,
+   "lon": 2.364,
+   "ids": [
+    "nouvelanchinois"
+   ]
+  },
+  {
+   "id": "gambetta",
+   "name": "Place Gambetta (20e)",
+   "map": "paris",
+   "lat": 48.865,
+   "lon": 2.3985,
+   "ids": [
+    "carnaval"
+   ]
+  },
+  {
+   "id": "defense",
+   "name": "Plenitude Arena, Nanterre",
+   "map": "paris",
+   "lat": 48.8958,
+   "lon": 2.2295,
+   "ids": [
+    "hotwheels"
+   ]
+  },
+  {
+   "id": "zoo",
+   "name": "Parc zoologique de Paris (12e)",
+   "map": "paris",
+   "lat": 48.833,
+   "lon": 2.418,
+   "ids": [
+    "zoo"
+   ]
+  },
+  {
+   "id": "pversailles",
+   "name": "Paris Expo, Porte de Versailles (15e)",
+   "map": "paris",
+   "lat": 48.8322,
+   "lon": 2.288,
+   "ids": [
+    "agriculture"
+   ]
+  },
+  {
+   "id": "dauphine",
+   "name": "Le Monde de Noé, Porte Dauphine (16e)",
+   "map": "paris",
+   "lat": 48.871,
+   "lon": 2.2745,
+   "ids": [
+    "noe"
+   ]
+  },
+  {
+   "id": "reuilly",
+   "name": "Pelouse de Reuilly (12e)",
+   "map": "paris",
+   "lat": 48.8295,
+   "lon": 2.404,
+   "ids": [
+    "foiretrone"
+   ]
+  },
+  {
+   "id": "troca",
+   "name": "Trocadéro et tour Eiffel (16e)",
+   "map": "paris",
+   "lat": 48.8615,
+   "lon": 2.292,
+   "ids": [
+    "a-aquarium",
+    "batobus"
+   ]
+  },
+  {
+   "id": "fermeparis",
+   "name": "Ferme de Paris, Bois de Vincennes (12e)",
+   "map": "paris",
+   "lat": 48.8245,
+   "lon": 2.453,
+   "ids": [
+    "rentree-ferme"
+   ]
+  },
+  {
+   "id": "plantes",
+   "name": "Jardin des Plantes (5e)",
+   "map": "paris",
+   "lat": 48.844,
+   "lon": 2.36,
+   "ids": [
+    "a-menagerie",
+    "a-paleo",
+    "a-serres"
+   ]
+  },
+  {
+   "id": "kapla",
+   "name": "Centre Kapla (11e)",
+   "map": "paris",
+   "lat": 48.851,
+   "lon": 2.387,
+   "ids": [
+    "a-kapla"
+   ]
+  },
+  {
+   "id": "luxembourg",
+   "name": "Jardin du Luxembourg et Lucernaire (6e)",
+   "map": "paris",
+   "lat": 48.8468,
+   "lon": 2.3365,
+   "ids": [
+    "a-guignol",
+    "a-poneys",
+    "pepito"
+   ]
+  },
+  {
+   "id": "automates",
+   "name": "Musée de la Magie (4e)",
+   "map": "paris",
+   "lat": 48.8535,
+   "lon": 2.362,
+   "ids": [
+    "a-automates"
+   ]
+  },
+  {
+   "id": "ursulines",
+   "name": "Studio des Ursulines (5e)",
+   "map": "paris",
+   "lat": 48.8418,
+   "lon": 2.344,
+   "ids": [
+    "a-cinema"
+   ]
+  },
+  {
+   "id": "revopolie",
+   "name": "Rêvopolie (15e)",
+   "map": "paris",
+   "lat": 48.842,
+   "lon": 2.29,
+   "ids": [
+    "a-revopolie"
+   ]
+  },
+  {
+   "id": "elancourt",
+   "name": "France Miniature, Élancourt (78)",
+   "map": "idf",
+   "lat": 48.776,
+   "lon": 1.962,
+   "ids": [
+    "miniature",
+    "franceminiature"
+   ]
+  },
+  {
+   "id": "disney",
+   "name": "Disneyland et Val d'Europe (77)",
+   "map": "idf",
+   "lat": 48.868,
+   "lon": 2.779,
+   "ids": [
+    "noeldisney",
+    "disneyland",
+    "a-seallife"
+   ]
+  },
+  {
+   "id": "thoiry",
+   "name": "Thoiry (78)",
+   "map": "idf",
+   "lat": 48.864,
+   "lon": 1.796,
+   "ids": [
+    "thoiry-lum",
+    "thoiry-safari"
+   ]
+  },
+  {
+   "id": "versailles",
+   "name": "Château de Versailles (78)",
+   "map": "idf",
+   "lat": 48.8049,
+   "lon": 2.1204,
+   "ids": [
+    "versailles"
+   ]
+  },
+  {
+   "id": "breteuil",
+   "name": "Château de Breteuil (78)",
+   "map": "idf",
+   "lat": 48.681,
+   "lon": 2.021,
+   "ids": [
+    "breteuil"
+   ]
+  },
+  {
+   "id": "gally",
+   "name": "Ferme de Gally (78)",
+   "map": "idf",
+   "lat": 48.812,
+   "lon": 2.058,
+   "ids": [
+    "gally"
+   ]
+  },
+  {
+   "id": "cueillette",
+   "name": "Cueillette de Cergy (95)",
+   "map": "idf",
+   "lat": 49.056,
+   "lon": 2.02,
+   "ids": [
+    "cueillette"
+   ]
+  },
+  {
+   "id": "cergy",
+   "name": "Île de loisirs de Cergy (95)",
+   "map": "idf",
+   "lat": 49.022,
+   "lon": 2.056,
+   "ids": [
+    "ileloisirs"
+   ]
+  },
+  {
+   "id": "asterix",
+   "name": "Parc Astérix (60)",
+   "map": "idf",
+   "lat": 49.134,
+   "lon": 2.572,
+   "ids": [
+    "asterix"
+   ]
+  },
+  {
+   "id": "bourget",
+   "name": "Musée de l'Air, Le Bourget (93)",
+   "map": "idf",
+   "lat": 48.947,
+   "lon": 2.435,
+   "ids": [
+    "a-bourget"
+   ]
+  },
+  {
+   "id": "chantilly",
+   "name": "Chantilly (60)",
+   "map": "idf",
+   "lat": 49.194,
+   "lon": 2.485,
+   "ids": [
+    "a-chantilly"
+   ]
+  },
+  {
+   "id": "sceaux",
+   "name": "Sceaux et Châtenay-Malabry (92)",
+   "map": "idf",
+   "lat": 48.772,
+   "lon": 2.285,
+   "ids": [
+    "a-sceaux",
+    "petitstouts",
+    "carnaval-animaux",
+    "a-arboretum",
+    "ronces",
+    "blancneige-gemeaux",
+    "ernest-noel"
+   ]
+  },
+  {
+   "id": "antony",
+   "name": "Antony (92)",
+   "map": "idf",
+   "lat": 48.748,
+   "lon": 2.3,
+   "ids": [
+    "village-noel-antony",
+    "a-ant-azimut",
+    "a-ant-asso",
+    "a-ant-histoires",
+    "a-ant-select",
+    "a-ant-heller",
+    "dansnosbras",
+    "pierreloup",
+    "a-ant-ateliers",
+    "select-gruffalo",
+    "select-cineconcert",
+    "asso-eveil-musical"
+   ]
+  },
+  {
+   "id": "massy",
+   "name": "Massy (91)",
+   "map": "idf",
+   "lat": 48.727,
+   "lon": 2.262,
+   "ids": [
+    "a-arkose",
+    "gustave"
+   ]
+  },
+  {
+   "id": "casino",
+   "name": "Casino de Paris (9e)",
+   "map": "paris",
+   "lat": 48.8785,
+   "lon": 2.331,
+   "ids": [
+    "simon"
+   ]
+  },
+  {
+   "id": "sceneparisienne",
+   "name": "La Scène Parisienne (9e)",
+   "map": "paris",
+   "lat": 48.8745,
+   "lon": 2.3455,
+   "ids": [
+    "loup"
+   ]
+  },
+  {
+   "id": "mathurins",
+   "name": "Théâtre des Mathurins (8e)",
+   "map": "paris",
+   "lat": 48.8735,
+   "lon": 2.3245,
+   "ids": [
+    "pinocchio",
+    "chevaliers"
+   ]
+  },
+  {
+   "id": "boussole",
+   "name": "Théâtre La Boussole (10e)",
+   "map": "paris",
+   "lat": 48.881,
+   "lon": 2.353,
+   "ids": [
+    "petitsclassiques"
+   ]
+  }
+ ],
+ "nowhere": [
+  "a-bibli",
+  "a-metro",
+  "fetemusique",
+  "fetescience",
+  "lumieres27",
+  "nuitetoiles",
+  "nuitmusees",
+  "paques",
+  "patrimoine"
+ ]
+}
+</script>
+
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const parse = s => { if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+  const fmt = s => { const d=parse(s); return d.getDate()+' '+MOIS[d.getMonth()]+(d.getFullYear()!==today.getFullYear()?' '+d.getFullYear():''); };
+  const days = (a,b) => Math.round((b-a)/86400000);
+  // ---------- Synchro des cœurs, « Fait » et « Pas intéressé » entre appareils ----------
+  let marksRef = null, marksReady = false, marksBusy = false, marksAgain = false;
+  const clean = o => { const r = {}; if(o && typeof o === 'object') for(const k of Object.keys(o)) if(o[k] === true) r[k] = true; return r; };
+  async function pushMarks(){
+    if(!marksRef || !marksReady) return;
+    if(marksBusy){ marksAgain = true; return; }
+    marksBusy = true;
+    try { await marksRef.set({fav: clean(fav), done: clean(done), skip: clean(skip)}); } catch(e) {}
+    marksBusy = false;
+    if(marksAgain){ marksAgain = false; pushMarks(); }
+  }
+  let fav = {};
+  try { fav = JSON.parse(localStorage.getItem('ntwan-fav')||'{}'); } catch(e) {}
+  const saveFav = () => { try { localStorage.setItem('ntwan-fav', JSON.stringify(fav)); } catch(e) {} pushMarks(); };
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem('ntwan-done')||'{}'); } catch(e) {}
+  let skip = {};
+  try { skip = JSON.parse(localStorage.getItem('ntwan-skip')||'{}'); } catch(e) {}
+  const saveSkip = () => { try { localStorage.setItem('ntwan-skip', JSON.stringify(skip)); } catch(e) {} pushMarks(); };
+  const sink = arr => arr.filter(e=>!skip[e.id]).concat(arr.filter(e=>skip[e.id]));   // « pas intéressé » en bas
+  const save = () => { try { localStorage.setItem('ntwan-done', JSON.stringify(done)); } catch(e) {} pushMarks(); };
+  let filter = 'all';
+
+  // Âge
+  const [by,bm] = D.birthday.split('-').map(Number);
+  const bday = new Date(by,bm-1,1);
+  document.getElementById('updated').textContent = 'Mis à jour le ' + fmt(D.updated) + ' · revu chaque semaine';
+
+  const isYear = e => !e.from && !e.to && (!!e.cat || !!e.anytime);          // vraiment possible toute l'année
+  const monthStart = e => { const [y,mo]=e.month.split('-').map(Number); return new Date(y,mo-1,1); };
+  function status(e){
+    if(done[e.id]) return ['p-done','Fait'];
+    const f=parse(e.from), t=parse(e.to);
+    if(!f && !t){
+      if(isYear(e)) return ['p-year','Toute l\u2019année'];
+      const ms = monthStart(e);   // idée rattachée à un mois, sans date précise
+      const lab = 'En '+MOIS[ms.getMonth()]+(ms.getFullYear()!==today.getFullYear()?' '+ms.getFullYear():'');
+      return [ms > today ? 'p-next' : 'p-now', lab];
+    }
+    if(t && t < today) return ['p-done','Terminé'];
+    if(f && f > today) return ['p-next', (e.from===e.to?'Le ':'Dès le ')+fmt(e.from)];
+    if(t){ const n=days(today,t); if(n<=21) return ['p-soon', n===0?'Dernier jour':'Encore '+n+' j']; return ['p-now','Jusqu’au '+fmt(e.to)]; }
+    return ['p-now','En cours'];
+  }
+  function whenText(e){
+    if(e.from && e.to && e.from===e.to) return 'Le '+fmt(e.from);
+    if(e.from && e.to) return 'Du '+fmt(e.from)+' au '+fmt(e.to);
+    if(e.to) return 'Jusqu’au '+fmt(e.to);
+    return '';
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function renderSkipped(){
+    const all = D.events.concat(D.always.map(a=>Object.assign({from:null,to:null},a))).filter(e=>skip[e.id]);
+    const g = document.getElementById('skipped-grid'); g.innerHTML='';
+    document.getElementById('skipped').hidden = !all.length || view==='map';
+    all.forEach(e => g.appendChild(card(e,true)));
+  }
+  function card(e, compact){
+    const [cls,label] = status(e);
+    const el = document.createElement('article');
+    el.className = 'card' + (e.top?' top':'') + (done[e.id]?' isdone':'') + (skip[e.id]?' isskip':'')+(fav[e.id]?' isfav':'');
+    const w = whenText(e);
+    el.innerHTML = '<div class="meta"></div>';
+    const meta = el.querySelector('.meta');
+    meta.innerHTML = '<span class="pill '+cls+'">'+esc(label)+'</span>' +(e.age?'<span class="pill p-tag">'+esc(e.age)+'</span>':'')+
+      '<button class="fav-btn" aria-pressed="'+(fav[e.id]?'true':'false')+'" aria-label="'+(fav[e.id]?'Retirer de mes cœurs':'Ajouter à mes cœurs')+'" title="Mes cœurs">'+(fav[e.id]?'♥':'♡')+'</button>';
+    el.insertAdjacentHTML('beforeend',
+      '<h3>'+esc(e.title)+'</h3>'+
+      '<p class="where">'+esc(e.where)+(e.price?' · '+esc(e.price):'')+'</p>'+
+      (w?'<p class="when">'+esc(w)+'</p>':'')+
+      '<p class="why">'+esc(e.why)+'</p>'+
+      (e.tip?'<p class="tip">'+esc(e.tip)+'</p>':'')+
+      '<div class="row"><a href="'+esc(e.url)+'" target="_blank" rel="noopener">Infos et billets ↗</a>'+
+      '<div class="acts"><button class="done-btn" id="done-'+esc(e.id)+(compact?'-s':'')+'" aria-pressed="'+(done[e.id]?'true':'false')+'">'+(done[e.id]?'Fait ✓':'Marquer comme fait')+'</button>'+
+      '<button class="done-btn skip-btn" aria-pressed="'+(skip[e.id]?'true':'false')+'">'+(skip[e.id]?'Pas intéressé ✕ (annuler)':'Pas intéressé')+'</button></div></div>');
+    el.querySelector('.fav-btn').addEventListener('click', () => { if(fav[e.id]) delete fav[e.id]; else fav[e.id]=true; saveFav(); if(view==='map') renderMap(); else render(); });
+    el.querySelector('.skip-btn').addEventListener('click', () => { if(skip[e.id]) delete skip[e.id]; else skip[e.id]=true; saveSkip(); if(view==='map') renderMap(); else render(); });
+    el.querySelector('.done-btn').addEventListener('click', () => { done[e.id] = !done[e.id]; if(!done[e.id]) delete done[e.id]; save(); if(view==='map') renderMap(); else render(); });
+    return el;
+  }
+  let stFilter = null;   // filtre par état : now, soon, next, year, top
+  function stOk(e){
+    if(stFilter==='done') return !!done[e.id];
+    if(stFilter==='fav') return !!fav[e.id];
+    if(!stFilter) return true;
+    if(stFilter==='top') return !!e.top;
+    const f=parse(e.from), t=parse(e.to);
+    if(!f && !t){
+      if(isYear(e)) return stFilter==='year';
+      return stFilter === (monthStart(e) > today ? 'next' : 'now');
+    }
+    if(t && t < today) return false;
+    if(f && f > today) return stFilter==='next';
+    const soon = t && days(today,t) <= 21;
+    return stFilter==='now' || (stFilter==='soon' && soon);
+  }
+  const passes = e => (filter==='all' || (e.tags||[]).includes(filter)) && stOk(e);
+
+  function renderDone(){
+    const all = D.events.concat(D.always.map(a=>Object.assign({from:null,to:null},a)))
+      .filter(e=>done[e.id] && (filter==='all' || (e.tags||[]).includes(filter)));
+    const g = document.getElementById('done-grid'); g.innerHTML='';
+    const only = stFilter==='done';
+    document.getElementById('done-sec').hidden = view==='map' || (!all.length && !only);
+    if(!all.length) g.innerHTML = '<p class="empty">Rien de marqué comme fait pour l’instant.</p>';
+    all.forEach(e => g.appendChild(card(e,true)));
+    ['soon','next','theatre','months-sec','always-sec','skipped'].forEach(id => { if(only) document.getElementById(id).hidden = true; });
+  }
+  function render(){
+    renderSkipped();
+    // Bientôt : en cours ou qui démarre sous 21 j, ou qui finit sous 30 j ; priorité aux "top"
+    const horizon = new Date(today); horizon.setDate(horizon.getDate()+21);
+    const soon = sink(D.events.filter(e => {
+      if(done[e.id] || !passes(e)) return false;
+      const f=parse(e.from), t=parse(e.to);
+      if(!f && !t) return false;
+      if(t && t < today) return false;
+      if(f && f > today) return false;
+      return true;
+    }).sort((a,b)=>{
+      const ta=parse(a.to)||new Date(2100,0,1), tb=parse(b.to)||new Date(2100,0,1);
+      if(!!b.top - !!a.top) return !!b.top - !!a.top;
+      return ta-tb;
+    })).slice(0,6);
+    const sg = document.getElementById('soon-grid'); sg.innerHTML='';
+    if(!soon.length) sg.innerHTML = '<p class="empty">Rien de daté en ce moment : piochez dans les valeurs sûres plus bas.</p>';
+    soon.forEach(e => sg.appendChild(card(e,true)));
+    const next = D.events.filter(e => { const f=parse(e.from); return !done[e.id] && passes(e) && f && f > today && f <= horizon; })
+      .sort((a,b)=>parse(a.from)-parse(b.from));
+    const ng = document.getElementById('next-grid'); ng.innerHTML='';
+    document.getElementById('next').hidden = !next.length;
+    sink(next).forEach(e => ng.appendChild(card(e,true)));
+    // Théâtre et spectacles : en cours d'abord (par date de fin), puis à venir (par date de début)
+    const key = e => { const f=parse(e.from); return (f && f>today) ? f : (parse(e.to)||today); };
+    const shows = D.events.filter(e => (e.tags||[]).includes('spectacle') && passes(e) && !done[e.id] && !(parse(e.to) && parse(e.to)<today)).sort((a,b)=>key(a)-key(b));
+    const tg = document.getElementById('theatre-grid'); tg.innerHTML='';
+    document.getElementById('theatre').hidden = !shows.length;
+    sink(shows).forEach(e => tg.appendChild(card(e,true)));
+
+    // Mois
+    const mc = document.getElementById('months'); mc.innerHTML='';
+    const start = new Date(2026,10,1);
+    for(let i=0;i<12;i++){
+      const d = new Date(start.getFullYear(), start.getMonth()+i, 1);
+      const key = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+      const far = new Date(2100,0,1);
+      const items = D.events.filter(e => e.month===key && !done[e.id] && passes(e)).sort((a,b) =>
+        ((parse(a.from)||parse(a.to)||far) - (parse(b.from)||parse(b.to)||far)) || ((parse(a.to)||far) - (parse(b.to)||far)));
+      if(stFilter==='year') continue;   // « toute l'année » : pas de classement par mois, voir la liste plus bas
+      if(!items.length && (filter!=='all' || stFilter)) continue;
+      const row = document.createElement('div'); row.className='month'; row.id='m-'+key;
+      let note = '';
+      if(key==='2026-12') note='Vacances de Noël à partir du 19 déc.';
+      if(key==='2027-01') note='';
+      if(key==='2027-02') note='Vacances d’hiver';
+      if(key==='2027-04') note='Vacances de printemps du 3 au 19 avril';
+      if(key==='2027-07') note='Début des grandes vacances';
+      const label = MOIS[d.getMonth()].charAt(0).toUpperCase()+MOIS[d.getMonth()].slice(1)+' '+d.getFullYear();
+      row.innerHTML = '<div class="month-label"><span class="m">'+label+'</span>'+(note?'<span class="note">'+note+'</span>':'')+(key===D.birthday?'<span class="bday">Anniversaire : 4 ans</span>':'')+'</div><div class="month-items"></div>';
+      const box = row.querySelector('.month-items');
+      if(!items.length) box.innerHTML = '<p class="empty">Rien avec ce filtre ce mois-ci.</p>';
+      sink(items).forEach(e => box.appendChild(card(e,false)));
+      mc.appendChild(row);
+    }
+
+    // Toujours
+    const al2 = document.getElementById('always'); al2.innerHTML='';
+    document.getElementById('months-sec').hidden = stFilter==='year';
+    document.getElementById('soon').hidden = !soon.length && (filter!=='all' || !!stFilter);
+    if(stFilter==='year'){
+      const any = D.events.filter(e => isYear(e) && !done[e.id] && passes(e));
+      if(any.length){
+        const g = document.createElement('div'); g.className='cat';
+        g.innerHTML = '<h3 class="cat-h">Grandes sorties</h3><div class="soon-grid"></div>';
+        sink(any).forEach(e => g.lastChild.appendChild(card(e,false)));
+        al2.appendChild(g);
+      }
+    }
+    const cats = [...new Set(D.always.map(a=>a.cat))];
+    cats.forEach(c => {
+      const items = D.always.filter(a => a.cat===c && !done[a.id] && passes(a));
+      if(!items.length) return;
+      const g = document.createElement('div'); g.className='cat';
+      g.innerHTML = '<h3 class="cat-h">'+esc(c)+'</h3><div class="soon-grid"></div>';
+      sink(items).forEach(e => g.lastChild.appendChild(card(Object.assign({from:null,to:null},e),false)));
+      al2.appendChild(g);
+    });
+
+    document.getElementById('always-sec').hidden = false;
+    renderDone();
+    document.getElementById('log').innerHTML = D.log.map(l=>'<li><strong>'+fmt(l.date)+'</strong> : '+esc(l.text)+'</li>').join('');
+  }
+
+
+  // ---------- Carte ----------
+  const K = Math.cos(48.86*Math.PI/180);
+  const PERIPH=[[48.8780,2.2825],[48.8857,2.2920],[48.8900,2.3010],[48.8945,2.3135],[48.8975,2.3285],[48.9003,2.3445],[48.9005,2.3595],[48.9010,2.3720],[48.9005,2.3860],[48.8885,2.3975],[48.8770,2.4070],[48.8640,2.4105],[48.8535,2.4125],[48.8470,2.4135],[48.8350,2.4085],[48.8290,2.4000],[48.8255,2.3900],[48.8200,2.3690],[48.8185,2.3600],[48.8170,2.3440],[48.8205,2.3255],[48.8255,2.3050],[48.8320,2.2875],[48.8340,2.2760],[48.8375,2.2570],[48.8480,2.2560],[48.8600,2.2640],[48.8715,2.2745]];
+  const BOULOGNE=[[48.8780,2.2825],[48.8800,2.2550],[48.8700,2.2280],[48.8530,2.2250],[48.8460,2.2450],[48.8480,2.2560],[48.8600,2.2640],[48.8715,2.2745]];
+  const VINCENNES=[[48.8470,2.4135],[48.8460,2.4400],[48.8380,2.4680],[48.8220,2.4650],[48.8180,2.4400],[48.8260,2.4120],[48.8350,2.4085]];
+  const SEINE=[[48.8170,2.4120],[48.8290,2.3880],[48.8400,2.3720],[48.8490,2.3590],[48.8530,2.3490],[48.8580,2.3390],[48.8620,2.3250],[48.8640,2.3120],[48.8620,2.2990],[48.8540,2.2850],[48.8450,2.2740],[48.8370,2.2640],[48.8290,2.2500]];
+  const MAPS={
+    paris:{el:'map-paris',w:700,h:400,lon0:2.205,lon1:2.485,latc:48.8585,r:13},
+    idf:{el:'map-idf',w:700,h:560,lon0:1.70,lon1:2.90,latc:48.925,r:13}
+  };
+  function proj(M,lat,lon){ const sx=M.w/(M.lon1-M.lon0); return [(lon-M.lon0)*sx, M.h/2-(lat-M.latc)*sx/K]; }
+  const path=(M,pts,close)=>pts.map((p,i)=>{const [x,y]=proj(M,p[0],p[1]);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join(' ')+(close?' Z':'');
+  const byId={}; D.events.forEach(e=>byId[e.id]=e); D.always.forEach(a=>byId[a.id]=Object.assign({from:null,to:null},a));
+  function placeState(pl){
+    let st='s-year';
+    for(const id of pl.ids){ const e=byId[id]; if(!e) continue; const f=parse(e.from), t=parse(e.to);
+      if(!f && !t) continue; if(t && t<today) continue;
+      if(f && f>today){ if(st==='s-year') st='s-next'; } else return 's-now'; }
+    return st;
+  }
+  let selPlace = null;
+  function selectPlace(id){
+    if(id===selPlace) id=null;            // retoucher le même point = tout réafficher
+    selPlace = id; const pl = id && D.places.find(p=>p.id===id);
+    document.querySelectorAll('.mk').forEach(g=>{ g.classList.toggle('sel', g.dataset.id===id); g.classList.toggle('dim', !!id && g.dataset.id!==id); });
+    const detail=document.getElementById('detail');
+    detail.hidden = !pl;
+    document.getElementById('rest').hidden = !!pl;
+    document.getElementById('blk-paris').hidden = !!pl && pl.map!=='paris';
+    document.getElementById('blk-idf').hidden = !!pl && pl.map!=='idf';
+    if(!pl) return;
+    document.getElementById('blk-'+pl.map).after(detail);
+    document.getElementById('place-name').textContent = pl.name;
+    document.getElementById('place-link').href = 'https://www.google.com/maps/search/?api=1&query='+pl.lat+','+pl.lon;
+    const box=document.getElementById('place-cards'); box.innerHTML='';
+    sink(pl.ids.map(i=>byId[i]).filter(e=>e&&passes(e))).forEach(e=>box.appendChild(card(e,true)));
+  }
+  document.getElementById('place-close').addEventListener('click',()=>selectPlace(null));
+  function renderMap(){
+    renderSkipped();
+    const shown = D.places.filter(pl => pl.ids.some(i => byId[i] && passes(byId[i])));
+    const NS='http://www.w3.org/2000/svg';
+    for(const key of ['paris','idf']){
+      const M=MAPS[key], svg=document.getElementById(M.el);
+      let h='<rect class="m-land" x="0" y="0" width="'+M.w+'" height="'+M.h+'"></rect>';
+      if(key==='paris'){
+        h+='<path class="m-wood" d="'+path(M,BOULOGNE,true)+'"></path><path class="m-wood" d="'+path(M,VINCENNES,true)+'"></path>';
+        h+='<path class="m-paris" d="'+path(M,PERIPH,true)+'"></path><path class="m-river" d="'+path(M,SEINE,false)+'"></path>';
+        const lb=(t,lat,lon)=>{const [x,y]=proj(M,lat,lon);return '<text class="m-txt" x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';};
+        h+=lb('Bois de Boulogne',48.8590,2.2420)+lb('Bois de Vincennes',48.8185,2.4420)+lb('La Seine',48.8525,2.3260);
+      } else {
+        const sx=M.w/(M.lon1-M.lon0), [cx,cy]=proj(M,48.853,2.350);
+        [10,20,40].forEach(km=>{ const r=km/111.2*sx/K; h+='<circle class="m-ring" cx="'+cx+'" cy="'+cy+'" r="'+r.toFixed(1)+'"></circle><text class="m-txt" x="'+cx+'" y="'+(cy-r-4).toFixed(1)+'" text-anchor="middle">'+km+' km</text>'; });
+        h+='<path class="m-paris" d="'+path(M,PERIPH,true)+'"></path>';
+        h+='<text class="m-lbl" x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle">Paris</text>';
+      }
+      svg.innerHTML=h;
+      shown.filter(p=>p.map===key).forEach(pl=>{
+        const [x,y]=proj(M,pl.lat,pl.lon), st=placeState(pl);
+        const g=document.createElementNS(NS,'g'); g.setAttribute('class','mk '+st+(selPlace===pl.id?' sel':'')); g.dataset.id=pl.id;
+        g.setAttribute('tabindex','0'); g.setAttribute('role','button'); g.setAttribute('aria-label',pl.name);
+        g.innerHTML='<title>'+esc(pl.name)+'</title><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+M.r+'"></circle><text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+pl.ids.filter(i=>byId[i]&&passes(byId[i])).length+'</text>';
+        if(key==='idf'){ const right = x<M.w-190 && pl.id!=='gally'; const short=pl.name.replace(/ \(\d+\)$/,'');
+          g.innerHTML+='<text class="m-lbl" style="fill:var(--ink);font-weight:500;text-anchor:'+(right?'start':'end')+'" x="'+(x+(right?18:-18)).toFixed(1)+'" y="'+y.toFixed(1)+'">'+esc(short)+'</text>'; }
+        g.addEventListener('click',()=>selectPlace(pl.id));
+        g.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); selectPlace(pl.id); } });
+        svg.appendChild(g);
+      });
+    }
+    const chips=document.getElementById('chips'); chips.innerHTML='';
+    shown.forEach(pl=>{ const b=document.createElement('button'); b.className='chip'; b.id='chip-'+pl.id; b.dataset.id=pl.id;
+      b.innerHTML='<i class="'+placeState(pl)+'"></i>'+esc(pl.name); b.addEventListener('click',()=>selectPlace(pl.id)); chips.appendChild(b); });
+    const nw=document.getElementById('nowhere-cards'); nw.innerHTML='';
+    sink((D.nowhere||[]).map(i=>byId[i]).filter(e=>e&&passes(e))).forEach(e=>nw.appendChild(card(e,true)));
+    const keep = shown.find(p=>p.id===selPlace); selPlace = null; selectPlace(keep ? keep.id : null);
+  }
+  let view='plan';
+  try { view = localStorage.getItem('ntwan-view')||'plan'; } catch(e) {}
+  function showView(v){
+    view=v; try { localStorage.setItem('ntwan-view',v); } catch(e) {}
+    document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v?'true':'false'));
+    document.querySelectorAll('.wrap > section').forEach(sec=>{ sec.hidden = (sec.id==='carte') ? v!=='map' : v==='map'; });
+    if(v==='map') renderMap(); else render();
+  }
+  document.querySelector('.tabs').addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(b) showView(b.dataset.v); });
+
+  document.getElementById('legend').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if(!b) return;
+    stFilter = (stFilter===b.dataset.s) ? null : b.dataset.s;
+    document.querySelectorAll('#legend button').forEach(x => x.setAttribute('aria-pressed', x.dataset.s===stFilter?'true':'false'));
+    document.getElementById('legend').classList.toggle('has-sel', !!stFilter);
+    if(view==='map') renderMap(); else render();
+  });
+  document.getElementById('filters').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if(!b) return;
+    filter = b.dataset.f;
+    document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x===b?'true':'false'));
+    if(view==='map') renderMap(); else render();
+  });
+  showView(view);
+
+  (async () => {
+    try {
+      const db = await claude.use('db'); const user = await claude.use('user');
+      if(!db || !user) return;
+      const uid = await user.id(); if(!uid) return;
+      marksRef = db.doc('data/users/' + uid + '/marks');
+      let synced = false; try { synced = localStorage.getItem('ntwan-synced') === '1'; } catch(e) {}
+      const keep = () => { try {
+        localStorage.setItem('ntwan-fav', JSON.stringify(fav)); localStorage.setItem('ntwan-done', JSON.stringify(done));
+        localStorage.setItem('ntwan-skip', JSON.stringify(skip)); localStorage.setItem('ntwan-synced', '1'); } catch(e) {} };
+      const same = (a, b) => JSON.stringify(Object.keys(a).sort()) === JSON.stringify(Object.keys(b).sort());
+      marksRef.onSnapshot(snap => {
+        if(snap.metadata.fromCache || snap.metadata.hasPendingWrites) return;
+        const r = snap.exists ? (snap.data() || {}) : {};
+        const rf = clean(r.fav), rd = clean(r.done), rs = clean(r.skip);
+        if(!marksReady){
+          marksReady = true;
+          // Première synchro sur cet appareil : on réunit ce qui est marqué ici et ce qui est déjà en ligne.
+          const nf = synced ? rf : Object.assign({}, rf, fav), nd = synced ? rd : Object.assign({}, rd, done), ns = synced ? rs : Object.assign({}, rs, skip);
+          const changed = !same(nf, rf) || !same(nd, rd) || !same(ns, rs);
+          fav = nf; done = nd; skip = ns; keep();
+          if(changed) pushMarks();
+        } else {
+          if(same(rf, fav) && same(rd, done) && same(rs, skip)) return;
+          fav = rf; done = rd; skip = rs; keep();
+        }
+        if(view === 'map') renderMap(); else render();
+      }, () => {});
+    } catch(e) {}
+  })();
+})();
+</script>
+
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+</script>
+</body></html>
