@@ -273,9 +273,13 @@ section{display:flex;flex-direction:column;gap:14px}
 
 <script type="application/json" id="data">
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-21",
  "birthday": "2027-01",
  "log": [
+  {
+   "date": "2026-12-21",
+   "text": "Le Grrôle de Noël (Montparnasse) mieux signalé ; « Ce qu'on peut faire en ce moment » montre maintenant jusqu'à 12 sorties."
+  },
   {
    "date": "2026-12-17",
    "text": "Affichage téléphone plus compact : fiches repliées (« Détails »), sections du haut à faire défiler sur le côté, mois et catégories repliables."
@@ -449,7 +453,7 @@ section{display:flex;flex-direction:column;gap:14px}
    "from": "2026-11-15",
    "to": "2026-12-30",
    "month": "2026-12",
-   "where": "Théâtre de la Gaîté Rive Gauche, Paris 14e",
+   "where": "Théâtre de la Gaîté Rive Gauche, rue de la Gaîté, Montparnasse (Paris 14e)",
    "age": "Dès 3 ans",
    "price": "Prix sur le site",
    "tags": [
@@ -457,7 +461,7 @@ section{display:flex;flex-direction:column;gap:14px}
     "spectacle"
    ],
    "why": "Comédie musicale d'1 h 10 inspirée du Grinch. Une bonne première expérience de théâtre.",
-   "tip": "",
+   "tip": "Dernières représentations jusqu'au 30 décembre : à réserver pendant les vacances. Accès direct en RER B (Denfert-Rochereau) depuis Antony.",
    "url": "https://www.sortiraparis.com/en/what-to-see-in-paris/shows/guides/128452-shows-to-see-in-paris-during-the-2026-christmas-season"
   },
   {
@@ -2586,7 +2590,7 @@ section{display:flex;flex-direction:column;gap:14px}
       const ta=parse(a.to)||new Date(2100,0,1), tb=parse(b.to)||new Date(2100,0,1);
       if(!!b.top - !!a.top) return !!b.top - !!a.top;
       return ta-tb;
-    })).slice(0,6);
+    })).slice(0,12);
     const sg = document.getElementById('soon-grid'); sg.innerHTML='';
     if(!soon.length) sg.innerHTML = '<p class="empty">Rien de daté en ce moment : piochez dans les valeurs sûres plus bas.</p>';
     soon.forEach(e => sg.appendChild(card(e,true)));
