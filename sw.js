@@ -1,5 +1,5 @@
-// Version af0803a137 : réseau d'abord, copie hors ligne en secours
-const C = 'sorties-af0803a137';
+// Version 99e81bba46 : réseau d'abord, copie hors ligne en secours
+const C = 'sorties-99e81bba46';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./','index.html','manifest.webmanifest','icon-192.png']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
