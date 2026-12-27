@@ -47,6 +47,7 @@ p{margin:0}
 header{display:flex;flex-direction:column;gap:10px}
 .age{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pill.p-age{white-space:normal;max-width:100%;border-radius:14px;line-height:1.35}
 .p-now{background:var(--leaf-soft);color:var(--leaf)}
 .p-soon{background:var(--rose-soft);color:var(--rose)}
 .p-next{background:var(--accent-soft);color:var(--accent)}
@@ -2596,7 +2597,7 @@ section{display:flex;flex-direction:column;gap:14px}
     const w = whenText(e);
     el.innerHTML = '<div class="meta"></div>';
     const meta = el.querySelector('.meta');
-    meta.innerHTML = '<span class="pill '+cls+'">'+esc(label)+'</span>' +(e.age?'<span class="pill p-tag">'+esc(e.age)+'</span>':'')+
+    meta.innerHTML = '<span class="pill '+cls+'">'+esc(label)+'</span>' +(e.age?'<span class="pill p-tag p-age">'+esc(e.age)+'</span>':'')+
       '<button class="fav-btn" aria-pressed="'+(fav[e.id]?'true':'false')+'" aria-label="'+(fav[e.id]?'Retirer de mes cœurs':'Ajouter à mes cœurs')+'" title="Mes cœurs">'+(fav[e.id]?'♥':'♡')+'</button>';
     el.insertAdjacentHTML('beforeend',
       '<h3>'+esc(e.title)+'</h3>'+
