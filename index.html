@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* Reprend les marques de la version Claude (ajoute, ne retire rien) quand elles changent */
-try{const M={"fav": {"feeries": true, "odyssee": true, "perenoel-marigny": true, "select-cineconcert": true, "thoiry-lum": true}, "done": {"pepito": true}, "skip": {}},V="76d4995e9d";if(localStorage.getItem("ntwan-seed")!==V){for(const [k,n] of [["fav","ntwan-fav"],["done","ntwan-done"],["skip","ntwan-skip"]]){let o={};try{o=JSON.parse(localStorage.getItem(n)||"{}")||{}}catch(e){}Object.assign(o,M[k]);localStorage.setItem(n,JSON.stringify(o));}localStorage.setItem("ntwan-seed",V);}}catch(e){}</script>
+try{const M={"fav": {"feeries": true, "odyssee": true, "perenoel-marigny": true, "select-cineconcert": true, "thoiry-lum": true}, "done": {"pepito": true, "select-myrtille": true}, "skip": {}},V="e0992390fd";if(localStorage.getItem("ntwan-seed")!==V){for(const [k,n] of [["fav","ntwan-fav"],["done","ntwan-done"],["skip","ntwan-skip"]]){let o={};try{o=JSON.parse(localStorage.getItem(n)||"{}")||{}}catch(e){}Object.assign(o,M[k]);localStorage.setItem(n,JSON.stringify(o));}localStorage.setItem("ntwan-seed",V);}}catch(e){}</script>
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 </head><body>
 <title>Sorties de Ntwan</title>
@@ -182,6 +182,7 @@ section{display:flex;flex-direction:column;gap:14px}
     <div class="filters" id="filters" role="group" aria-label="Filtrer">
       <button id="f-all" data-f="all" aria-pressed="true">Tout</button>
       <button id="f-antony" data-f="antony" aria-pressed="false">Antony et environs</button>
+      <button id="f-9178" data-f="d9178" aria-pressed="false">Essonne et Yvelines</button>
       <button id="f-spec" data-f="spectacle" aria-pressed="false">Théâtre et spectacles</button>
       <button id="f-in" data-f="interieur" aria-pressed="false">Au chaud (intérieur)</button>
       <button id="f-out" data-f="exterieur" aria-pressed="false">Dehors</button>
@@ -277,6 +278,10 @@ section{display:flex;flex-direction:column;gap:14px}
  "updated": "2026-12-27",
  "birthday": "2027-01",
  "log": [
+  {
+   "date": "2026-12-27",
+   "text": "24 sorties ajoutées après relecture des agendas d'Antony, de Paris, de l'Essonne et des Yvelines."
+  },
   {
    "date": "2026-12-27",
    "text": "Porte de Versailles : ajout de Happy Air World (jusqu'au 3 janvier) et de Rétromobile (février), tarifs 2027 du Salon de l'Agriculture."
@@ -505,7 +510,8 @@ section{display:flex;flex-direction:column;gap:14px}
    "price": "Billetterie en ligne",
    "tags": [
     "exterieur",
-    "soir"
+    "soir",
+    "d9178"
    ],
    "why": "Les monuments de France en miniature, illuminés pour Noël. Les enfants adorent être « plus grands que la tour Eiffel ».",
    "tip": "Alternative si on a déjà fait les lanternes de Paris.",
@@ -621,7 +627,8 @@ section{display:flex;flex-direction:column;gap:14px}
    "price": "Enfant 19 €, adulte 23 €",
    "tags": [
     "exterieur",
-    "soir"
+    "soir",
+    "d9178"
    ],
    "top": true,
    "why": "Le plus grand parcours lumineux de la région (3 km, environ 2 h). Ouvert jusqu'au 7 mars, donc faisable pendant les vacances d'hiver quand les autres festivals de lumière sont finis.",
@@ -791,7 +798,8 @@ section{display:flex;flex-direction:column;gap:14px}
    "age": "Tout âge",
    "price": "Billet journée",
    "tags": [
-    "exterieur"
+    "exterieur",
+    "d9178"
    ],
    "why": "Les animaux passent à côté de la voiture, et au printemps il y a souvent des bébés. Vacances de printemps du 3 au 19 avril.",
    "tip": "Inutile si vous êtes déjà allés à Thoiry en février pour les Lumières Sauvages avec le billet journée.",
@@ -841,7 +849,8 @@ section{display:flex;flex-direction:column;gap:14px}
    "age": "Tout âge",
    "price": "Payant, gratuit pour les tout-petits (à vérifier sur le site)",
    "tags": [
-    "exterieur"
+    "exterieur",
+    "d9178"
    ],
    "why": "Toutes les fontaines en marche avec de la musique, de bosquet en bosquet. On pique-nique au Grand Canal et on loue une barque.",
    "tip": "Les week-ends d'avril à octobre (dates 2027 à confirmer). Prendre la poussette, c'est très grand.",
@@ -857,7 +866,8 @@ section{display:flex;flex-direction:column;gap:14px}
    "age": "Tout âge",
    "price": "Prix sur le site",
    "tags": [
-    "exterieur"
+    "exterieur",
+    "d9178"
    ],
    "why": "Le Petit Chaperon rouge, le Chat botté, Cendrillon... mis en scène avec des personnages de cire dans le château et le parc. Jeu de piste et grands jardins.",
    "tip": "Ouvert tous les jours d'avril à octobre.",
@@ -891,7 +901,8 @@ section{display:flex;flex-direction:column;gap:14px}
    "age": "Tout âge",
    "price": "Prix sur le site",
    "tags": [
-    "exterieur"
+    "exterieur",
+    "d9178"
    ],
    "why": "Vraie ferme pédagogique : on donne à manger aux animaux, on fait le tour en tracteur, et il y a une cueillette juste à côté.",
    "tip": "À coupler avec les Grandes Eaux de Versailles le même week-end.",
@@ -908,7 +919,8 @@ section{display:flex;flex-direction:column;gap:14px}
    "age": "Tout âge",
    "price": "Au poids",
    "tags": [
-    "exterieur"
+    "exterieur",
+    "d9178"
    ],
    "why": "Il cueille et mange ses fraises lui-même. Une sortie simple qui marque beaucoup à 4 ans.",
    "tip": "Fraises de mi-mai à fin juin, venir le matin.",
@@ -924,7 +936,8 @@ section{display:flex;flex-direction:column;gap:14px}
    "age": "Tout âge",
    "price": "Billetterie en ligne",
    "tags": [
-    "exterieur"
+    "exterieur",
+    "d9178"
    ],
    "why": "Le parc des 117 monuments en miniature, avec quelques attractions pour petits. Plus agréable au printemps qu'en plein été.",
    "tip": "Saison de fin mars à début novembre.",
@@ -1343,7 +1356,8 @@ section{display:flex;flex-direction:column;gap:14px}
    "tags": [
     "interieur",
     "spectacle",
-    "antony"
+    "antony",
+    "d9178"
    ],
    "why": "Spectacle musical autour des percussions, à 10 minutes d'Antony.",
    "tip": "Dimanche 17 janvier 2027. Horaire non affiché sur la billetterie : à vérifier.",
@@ -1690,6 +1704,432 @@ section{display:flex;flex-direction:column;gap:14px}
    "why": "Le grand salon des voitures anciennes. À voir s'il aime les voitures : c'est une exposition à regarder, pas un salon pensé pour les petits.",
    "tip": "Du 3 au 7 février 2027. Une heure ou deux suffisent à son âge.",
    "url": "https://expo.paris/salon/retromobile-paris-expo-porte-de-versailles-2027"
+  },
+  {
+   "id": "antony-glace",
+   "title": "Antony sur glace, la patinoire",
+   "from": "2026-12-18",
+   "to": "2027-01-03",
+   "month": "2026-12",
+   "where": "Place Simone-Veil, La Croix de Berny, Antony",
+   "age": "Jardin de glace enfants dès 4 ans",
+   "price": "5 €, patins compris",
+   "tags": [
+    "exterieur",
+    "antony"
+   ],
+   "why": "Une vraie patinoire en plein air à deux pas de la maison, avec un jardin de glace pour les petits et des supports en forme d'animaux pour tenir debout.",
+   "tip": "Jusqu'au dimanche 3 janvier, en général de 10h à 20h (18h le 31 décembre, ouverture l'après-midi le 1er janvier). Gants obligatoires. Le jardin de glace est annoncé dès 4 ans : demander sur place pour Ntwan. Séance Baby Gliss dimanche 3 janvier de 10h à 11h.",
+   "url": "https://www.antony-et-vous.fr/evenements-agenda-antony/antony-sur-glace-2026-patinoire/",
+   "top": true
+  },
+  {
+   "id": "sceaux-contes",
+   "title": "Contes et comptines de Noël au château de Sceaux",
+   "from": "2026-12-29",
+   "to": "2026-12-31",
+   "month": "2026-12",
+   "where": "Domaine de Sceaux (92)",
+   "age": "3 à 5 ans",
+   "price": "Enfant 4 €, adulte 8 €",
+   "tags": [
+    "interieur",
+    "antony"
+   ],
+   "why": "Une heure d'histoires et de comptines de Noël, prévue exactement pour son âge.",
+   "tip": "Mardi 29 décembre à 10h30, puis jeudi 31 à 10h30 (les sources se contredisent sur cette 2e date, à confirmer). Réservation conseillée. Poussettes non admises.",
+   "url": "https://www.familinparis.fr/noel-et-grandes-heures-chateau-de-sceaux-92/"
+  },
+  {
+   "id": "grenouillere",
+   "title": "La Grenouillère, nouveau centre aquatique",
+   "from": "2027-01-02",
+   "month": "2027-01",
+   "where": "Centre aquatique La Grenouillère, Antony",
+   "age": "Tout âge",
+   "price": "6,95 € pour les habitants des Hauts-de-Seine (tarif réduit 5,95 €)",
+   "tags": [
+    "interieur",
+    "antony"
+   ],
+   "why": "La piscine ouvre au public le 2 janvier, avec une pataugeoire animée pour les petits, un bassin de loisirs et un toboggan intérieur.",
+   "tip": "Portes ouvertes les 2 et 3 janvier, sur inscription. Tarif enfant de moins de 4 ans non précisé.",
+   "url": "https://www.antony-et-vous.fr/sport-bien-etre-antony/grenouillere-inauguration-centre-aquatique-antony/"
+  },
+  {
+   "id": "bricolo",
+   "title": "Bricolo",
+   "from": "2027-01-27",
+   "to": "2027-01-27",
+   "month": "2027-01",
+   "where": "Paul B, Massy (91)",
+   "age": "Dès 2 ans",
+   "price": "12 €",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "antony",
+    "d9178"
+   ],
+   "why": "Un spectacle sans paroles, avec un seul artiste, sur la curiosité et l'imagination.",
+   "tip": "Mercredi 27 janvier à 15h30.",
+   "url": "https://91.agendaculturel.fr/jeune-public/massy/bricolo.html"
+  },
+  {
+   "id": "cirque-massy",
+   "title": "Festival international du Cirque de Massy",
+   "from": "2027-01-28",
+   "to": "2027-01-31",
+   "month": "2027-01",
+   "where": "Chapiteau, parc Georges-Brassens, Massy (91)",
+   "age": "Conseillé dès 4 ans",
+   "price": "Dès 15 €",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "antony",
+    "d9178"
+   ],
+   "why": "Des numéros de cirque du monde entier, sous un vrai chapiteau, tout près de la maison.",
+   "tip": "Du 28 au 31 janvier. Le spectacle dure environ 2 h : choisir une séance en journée. Horaires par jour à vérifier.",
+   "url": "https://91.agendaculturel.fr/festival/festival-international-du-cirque-de-massy.html",
+   "top": true
+  },
+  {
+   "id": "gros-cocon",
+   "title": "Gros Cocon",
+   "from": "2027-02-24",
+   "to": "2027-02-24",
+   "month": "2027-02",
+   "where": "Paul B, Massy (91)",
+   "age": "Dès 3 ans",
+   "price": "12 €",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "antony",
+    "d9178"
+   ],
+   "why": "Un théâtre visuel et sensoriel de 45 minutes, conçu pour les tout-petits.",
+   "tip": "Mercredi 24 février à 15h30.",
+   "url": "https://91.agendaculturel.fr/jeune-public/massy/gros-cocon.html"
+  },
+  {
+   "id": "carton-bures",
+   "title": "Ça cartonne",
+   "from": "2027-01-24",
+   "to": "2027-01-24",
+   "month": "2027-01",
+   "where": "Centre culturel Marcel-Pagnol, Bures-sur-Yvette (91)",
+   "age": "Dès 4 ans",
+   "price": "Dès 5 €",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "d9178"
+   ],
+   "why": "Un spectacle jeune public de 45 minutes de la compagnie Matic, dans la vallée de Chevreuse.",
+   "tip": "Dimanche 24 janvier à 16h.",
+   "url": "https://91.agendaculturel.fr/jeune-public/bures-sur-yvette/ca-cartonne.html"
+  },
+  {
+   "id": "turlututu",
+   "title": "Turlututu la tortue",
+   "from": "2027-01-31",
+   "to": "2027-01-31",
+   "month": "2027-01",
+   "where": "Espace Jean-Racine, Saint-Rémy-lès-Chevreuse (78)",
+   "age": "De 6 mois à 4 ans",
+   "price": "5 €",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "d9178"
+   ],
+   "why": "Un petit spectacle pour les tout-petits, au bout du RER B.",
+   "tip": "Dimanche 31 janvier à 10h30, 15h30 ou 17h. Il sera dans les plus grands du public.",
+   "url": "https://78.agendaculturel.fr/jeune-public/saint-remy-les-chevreuse/turlututu-la-tortue.html"
+  },
+  {
+   "id": "fil-du-jeu",
+   "title": "Au fil du jeu, ciné-chanson",
+   "from": "2027-02-16",
+   "to": "2027-02-16",
+   "month": "2027-02",
+   "where": "MJC Jacques-Tati, Orsay (91)",
+   "age": "Dès 3 ans",
+   "price": "Dès 7 €",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "d9178"
+   ],
+   "why": "30 minutes de films et de chansons en direct avec Sophie Maurin. Format idéal à son âge.",
+   "tip": "Mardi 16 février à 10h15 ou 15h, pendant les vacances d'hiver.",
+   "url": "https://91.agendaculturel.fr/jeune-public/orsay/au-fil-du-jeu-sophie-maurin.html"
+  },
+  {
+   "id": "yoko",
+   "title": "Yoko, la méduse amoureuse d'un sac plastique",
+   "from": "2027-03-03",
+   "to": "2027-03-03",
+   "month": "2027-03",
+   "where": "Espace culturel Boris-Vian, Les Ulis (91)",
+   "age": "Dès 4 ans",
+   "price": "Dès 6 €",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "d9178"
+   ],
+   "why": "Danse et théâtre : une princesse méduse tombe amoureuse d'un sac plastique.",
+   "tip": "Mercredi 3 mars à 15h.",
+   "url": "https://91.agendaculturel.fr/jeune-public/les-ulis/yoko-la-meduse-amoureuse-d-un-sac-plastique.html"
+  },
+  {
+   "id": "loulou-bures",
+   "title": "Loulou (marionnettes)",
+   "from": "2027-03-07",
+   "to": "2027-03-07",
+   "month": "2027-03",
+   "where": "Centre culturel Marcel-Pagnol, Bures-sur-Yvette (91)",
+   "age": "Dès 4 ans",
+   "price": "Dès 5 €",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "d9178"
+   ],
+   "why": "L'album du loup et du lapin devenus amis, en marionnettes et théâtre d'ombres, suivi d'un goûter.",
+   "tip": "Dimanche 7 mars à 16h.",
+   "url": "https://91.agendaculturel.fr/jeune-public/bures-sur-yvette/loulou.html"
+  },
+  {
+   "id": "nana-conte",
+   "title": "Nana conte moi",
+   "from": "2027-01-23",
+   "to": "2027-01-23",
+   "month": "2027-01",
+   "where": "MJC Simone-Signoret, Évry-Courcouronnes (91)",
+   "age": "Dès 3 ans",
+   "price": "Gratuit",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "d9178",
+    "gratuit"
+   ],
+   "why": "Des histoires racontées, jouées et dansées, en famille.",
+   "tip": "Samedi 23 janvier à 16h.",
+   "url": "https://91.agendaculturel.fr/jeune-public/evry-courcouronnes/nana-conte-moi.html"
+  },
+  {
+   "id": "georges-dragon",
+   "title": "Georges le dragon, la princesse et le chevalier intrépide",
+   "from": "2027-03-10",
+   "to": "2027-03-10",
+   "month": "2027-03",
+   "where": "Le 48, Savigny-sur-Orge (91)",
+   "age": "Dès 4 ans",
+   "price": "Dès 6 €",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "d9178"
+   ],
+   "why": "Une heure d'aventure avec un dragon, une princesse et un chevalier.",
+   "tip": "Mercredi 10 mars à 10h30.",
+   "url": "https://91.agendaculturel.fr/jeune-public/savigny-sur-orge/georges-le-dragon-la-princesse-et-le-chevalier-intrepide.html"
+  },
+  {
+   "id": "imagori",
+   "title": "ImagOri",
+   "from": "2027-01-10",
+   "to": "2027-01-10",
+   "month": "2027-01",
+   "where": "L'Onde, Vélizy-Villacoublay (78)",
+   "age": "Dès 3 ans",
+   "price": "12 €",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "d9178"
+   ],
+   "why": "Une fable dansée et chantée avec des personnages en origami. 35 minutes seulement.",
+   "tip": "Dimanche 10 janvier à 11h.",
+   "url": "https://78.agendaculturel.fr/jeune-public/velizy-villacoublay/imagori.html",
+   "top": true
+  },
+  {
+   "id": "playmobil-versailles",
+   "title": "Playmobil, l'expo : les châteaux",
+   "from": "2026-12-12",
+   "to": "2027-01-17",
+   "month": "2026-12",
+   "where": "Ancienne Poste, Versailles (78)",
+   "age": "Tout âge",
+   "price": "Gratuit pour les moins de 6 ans, adulte 7 €",
+   "tags": [
+    "interieur",
+    "d9178"
+   ],
+   "why": "Seize décors en Playmobil sur le thème des châteaux.",
+   "tip": "Jusqu'au 17 janvier. Vérifier les jours d'ouverture et les tarifs avant d'y aller.",
+   "url": "https://www.sortiraparis.com/arts-culture/exposition/articles/357890-playmobil-l-expo-voyagez-a-la-decouverte-des-chateaux-a-l-ancienne-poste-de-versailles"
+  },
+  {
+   "id": "loup-et-moi",
+   "title": "Le Loup et moi",
+   "from": "2027-03-24",
+   "to": "2027-03-24",
+   "month": "2027-03",
+   "where": "Théâtre Montansier, Versailles (78)",
+   "age": "Dès 3 ans",
+   "price": "10 €",
+   "tags": [
+    "interieur",
+    "spectacle",
+    "d9178"
+   ],
+   "why": "Le Petit Chaperon rouge raconté par un vieux loup, avec orgue de Barbarie.",
+   "tip": "Mercredi 24 mars à 15h.",
+   "url": "https://78.agendaculturel.fr/jeune-public/versailles/le-loup-et-moi.html"
+  },
+  {
+   "id": "fouille",
+   "title": "Fouille-Farfouille, l'expo atelier",
+   "from": null,
+   "to": "2027-02-21",
+   "month": "2026-12",
+   "where": "Château Chanorier, Croissy-sur-Seine (78)",
+   "age": "3 à 6 ans",
+   "price": "Enfant 5 €, adulte 7 €",
+   "tags": [
+    "interieur",
+    "d9178"
+   ],
+   "why": "Les enfants jouent aux archéologues : ils fouillent dans des bacs avec un médiateur, puis entrent dans une maison romaine. 45 minutes.",
+   "tip": "Jusqu'au 21 février. Séances à réserver en ligne.",
+   "url": "https://www.familinparis.fr/fouille-farfouille-exposition-enfant-yvelines/",
+   "top": true
+  },
+  {
+   "id": "roule-galette",
+   "title": "Roule Galette",
+   "from": "2027-01-06",
+   "to": "2027-03-29",
+   "month": "2027-01",
+   "where": "Théâtre Essaïon, Paris 4e",
+   "age": "Dès 1 an",
+   "price": "Dès 10,95 €",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Le conte de la galette qui s'échappe et rencontre le lapin, l'ours, le loup et le renard, en musique.",
+   "tip": "Les mercredis à 10h30, les samedis et dimanches à 11h. Parfait au moment de l'Épiphanie.",
+   "url": "https://75.agendaculturel.fr/jeune-public/roule-galette.html"
+  },
+  {
+   "id": "marlaguette",
+   "title": "Marlaguette",
+   "from": "2027-01-09",
+   "to": "2027-03-29",
+   "month": "2027-01",
+   "where": "Théâtre Essaïon, Paris 4e",
+   "age": "3 à 12 ans",
+   "price": "Dès 10,95 €",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "L'album du Père Castor en musique : une petite fille essaie d'apprendre les bonnes manières au loup.",
+   "tip": "Les mercredis, samedis et dimanches à 16h.",
+   "url": "https://75.agendaculturel.fr/jeune-public/marlaguette.html"
+  },
+  {
+   "id": "lily-pirates",
+   "title": "Lily et les pirates",
+   "from": "2027-01-10",
+   "to": "2027-03-28",
+   "month": "2027-01",
+   "where": "Théâtre du Marais, Paris 3e",
+   "age": "3 à 6 ans",
+   "price": "10,95 €",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Une petite héroïne veut devenir pirate malgré le refus du capitaine. Le public participe.",
+   "tip": "Les dimanches à 15h.",
+   "url": "https://75.agendaculturel.fr/jeune-public/lily-les-pirates.html"
+  },
+  {
+   "id": "guignol-milhaud",
+   "title": "Guignol dans La Grosse Bébête",
+   "from": "2027-01-06",
+   "to": "2027-01-31",
+   "month": "2027-01",
+   "where": "Théâtre Darius-Milhaud, Paris 19e",
+   "age": "Dès 2 ans",
+   "price": "6,99 €",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Un Guignol classique de 30 minutes : le pique-nique est gâché par un loup.",
+   "tip": "Les mercredis de janvier à 14h30 et dimanche 31 janvier à 11h. D'autres dates sont possibles jusqu'en mai.",
+   "url": "https://75.agendaculturel.fr/jeune-public/guignol-dans-la-grosse-bebete.html"
+  },
+  {
+   "id": "gruss",
+   "title": "Les Folies Gruss (cirque équestre)",
+   "from": null,
+   "to": "2027-03-28",
+   "month": "2026-12",
+   "where": "Pelouse de la Muette, bois de Boulogne, Paris 16e",
+   "age": "Conseillé dès 4 ans",
+   "price": "Dès 20 €",
+   "tags": [
+    "interieur",
+    "spectacle"
+   ],
+   "why": "Un cirque familial sous chapiteau, connu pour ses chevaux.",
+   "tip": "Jusqu'au 28 mars. Environ 1 h 30. Jours et horaires sur foliesgruss.com.",
+   "url": "https://www.bullesetbilles.fr/janvier-2027-enfant-paris"
+  },
+  {
+   "id": "villette-cine",
+   "title": "Cinéma d'hiver à La Villette",
+   "from": "2027-01-16",
+   "to": "2027-01-17",
+   "month": "2027-01",
+   "where": "Little Villette, Paris 19e",
+   "age": "Films dès 4 ans",
+   "price": "Gratuit",
+   "tags": [
+    "interieur",
+    "gratuit"
+   ],
+   "why": "Des films d'animation de Michel Ocelot, l'auteur de Kirikou, pendant un week-end gratuit.",
+   "tip": "Les ateliers du même week-end sont dès 5 ans, donc choisir les films. Inscription sur place, places limitées.",
+   "url": "https://www.sortiraparis.com/enfant-famille/articles/355513-cinema-d-hiver-a-la-villette-ateliers-gratuits-pour-les-enfants-autour-du-cinema-d-animation"
+  },
+  {
+   "id": "cine-junior",
+   "title": "Festival Ciné Junior",
+   "from": "2027-01-20",
+   "to": "2027-01-31",
+   "month": "2027-01",
+   "where": "Une soixantaine de cinémas d'Île-de-France",
+   "age": "Dès 3 ans, selon les films",
+   "price": "Tarifs réduits, prix sur le site",
+   "tags": [
+    "interieur"
+   ],
+   "why": "Le festival de cinéma des enfants, avec des séances choisies pour les petits.",
+   "tip": "Programme sur cinejunior.fr : regarder les cinémas proches d'Antony et l'âge de chaque séance.",
+   "url": "https://www.bullesetbilles.fr/janvier-2027-enfant-paris"
   }
  ],
  "always": [
@@ -1781,7 +2221,8 @@ section{display:flex;flex-direction:column;gap:14px}
    "tip": "Infos relevées sur un blog local : horaires et tarifs à vérifier.",
    "tags": [
     "interieur",
-    "antony"
+    "antony",
+    "d9178"
    ],
    "url": "https://tetardetnenuphar.com/blog-activites-enfants-antony/"
   },
@@ -2082,7 +2523,8 @@ section{display:flex;flex-direction:column;gap:14px}
     "a-citeenfants",
     "allebrilles",
     "philharmonie",
-    "a-villette"
+    "a-villette",
+    "villette-cine"
    ]
   },
   {
@@ -2342,7 +2784,7 @@ section{display:flex;flex-direction:column;gap:14px}
   },
   {
    "id": "elancourt",
-   "name": "France Miniature, Élancourt (78)",
+   "name": "France Miniature (78)",
    "map": "idf",
    "lat": 48.776,
    "lon": 1.962,
@@ -2381,7 +2823,9 @@ section{display:flex;flex-direction:column;gap:14px}
    "lat": 48.8049,
    "lon": 2.1204,
    "ids": [
-    "versailles"
+    "versailles",
+    "playmobil-versailles",
+    "loup-et-moi"
    ]
   },
   {
@@ -2467,7 +2911,8 @@ section{display:flex;flex-direction:column;gap:14px}
     "a-arboretum",
     "ronces",
     "blancneige-gemeaux",
-    "ernest-noel"
+    "ernest-noel",
+    "sceaux-contes"
    ]
   },
   {
@@ -2492,7 +2937,9 @@ section{display:flex;flex-direction:column;gap:14px}
     "select-myrtille",
     "select-grelot",
     "select-moomins",
-    "select-edmond"
+    "select-edmond",
+    "antony-glace",
+    "grenouillere"
    ]
   },
   {
@@ -2503,7 +2950,10 @@ section{display:flex;flex-direction:column;gap:14px}
    "lon": 2.262,
    "ids": [
     "a-arkose",
-    "gustave"
+    "gustave",
+    "bricolo",
+    "cirque-massy",
+    "gros-cocon"
    ]
   },
   {
@@ -2546,6 +2996,83 @@ section{display:flex;flex-direction:column;gap:14px}
    "ids": [
     "petitsclassiques"
    ]
+  },
+  {
+   "id": "orsay",
+   "name": "Orsay et vallée de Chevreuse",
+   "map": "idf",
+   "lat": 48.695,
+   "lon": 2.165,
+   "ids": [
+    "carton-bures",
+    "turlututu",
+    "fil-du-jeu",
+    "yoko",
+    "loulou-bures"
+   ]
+  },
+  {
+   "id": "evry",
+   "name": "Évry et Savigny-sur-Orge (91)",
+   "map": "idf",
+   "lat": 48.65,
+   "lon": 2.4,
+   "ids": [
+    "nana-conte",
+    "georges-dragon"
+   ]
+  },
+  {
+   "id": "velizy",
+   "name": "L'Onde, Vélizy (78)",
+   "map": "idf",
+   "lat": 48.785,
+   "lon": 2.19,
+   "ids": [
+    "imagori"
+   ]
+  },
+  {
+   "id": "croissy",
+   "name": "Château Chanorier, Croissy (78)",
+   "map": "idf",
+   "lat": 48.88,
+   "lon": 2.143,
+   "ids": [
+    "fouille"
+   ]
+  },
+  {
+   "id": "essaion",
+   "name": "Théâtres Essaïon et du Marais (3e-4e)",
+   "map": "paris",
+   "lat": 48.863,
+   "lon": 2.354,
+   "ids": [
+    "roule-galette",
+    "marlaguette",
+    "lily-pirates"
+   ]
+  },
+  {
+   "id": "milhaud",
+   "name": "Théâtre Darius-Milhaud (19e)",
+   "map": "paris",
+   "lat": 48.8845,
+   "lon": 2.402,
+   "ids": [
+    "guignol-milhaud"
+   ]
+  },
+  {
+   "id": "gruss",
+   "name": "Folies Gruss, bois de Boulogne (16e)",
+   "map": "paris",
+   "lat": 48.8645,
+   "lon": 2.263,
+   "ids": [
+    "gruss"
+   ]
   }
  ],
  "nowhere": [
@@ -2557,7 +3084,8 @@ section{display:flex;flex-direction:column;gap:14px}
   "nuitetoiles",
   "nuitmusees",
   "paques",
-  "patrimoine"
+  "patrimoine",
+  "cine-junior"
  ]
 }
 </script>
@@ -2707,9 +3235,8 @@ section{display:flex;flex-direction:column;gap:14px}
       return true;
     }).sort((a,b)=>{
       const ta=parse(a.to)||new Date(2100,0,1), tb=parse(b.to)||new Date(2100,0,1);
-      if(!!b.top - !!a.top) return !!b.top - !!a.top;
-      return ta-tb;
-    })).slice(0,12);
+      return (ta-tb) || (!!b.top - !!a.top);
+    })).filter((e,i) => { const t=parse(e.to); return i<12 || e.top || (t && (t-today) <= 21*864e5); });
     const sg = document.getElementById('soon-grid'); sg.innerHTML='';
     if(!soon.length) sg.innerHTML = '<p class="empty">Rien de daté en ce moment : piochez dans les valeurs sûres plus bas.</p>';
     soon.forEach(e => sg.appendChild(card(e,true)));
@@ -2845,7 +3372,7 @@ section{display:flex;flex-direction:column;gap:14px}
         const g=document.createElementNS(NS,'g'); g.setAttribute('class','mk '+st+(selPlace===pl.id?' sel':'')); g.dataset.id=pl.id;
         g.setAttribute('tabindex','0'); g.setAttribute('role','button'); g.setAttribute('aria-label',pl.name);
         g.innerHTML='<title>'+esc(pl.name)+'</title><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+M.r+'"></circle><text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+pl.ids.filter(i=>byId[i]&&passes(byId[i])).length+'</text>';
-        if(key==='idf'){ const right = x<M.w-190 && pl.id!=='gally'; const short=pl.name.replace(/ \(\d+\)$/,'');
+        if(key==='idf'){ const right = x<M.w-190 && !['gally','elancourt','croissy','velizy','breteuil','massy'].includes(pl.id); const short=pl.name.replace(/ \(\d+\)$/,'');
           g.innerHTML+='<text class="m-lbl" style="fill:var(--ink);font-weight:500;text-anchor:'+(right?'start':'end')+'" x="'+(x+(right?18:-18)).toFixed(1)+'" y="'+y.toFixed(1)+'">'+esc(short)+'</text>'; }
         g.addEventListener('click',()=>selectPlace(pl.id));
         g.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); selectPlace(pl.id); } });
