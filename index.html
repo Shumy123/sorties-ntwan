@@ -156,6 +156,7 @@ section{display:flex;flex-direction:column;gap:14px}
 .mk{cursor:pointer}
 .mk circle{stroke:var(--card);stroke-width:2}
 .mk text{fill:var(--card);font-family:var(--body);font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk .m-lbl{pointer-events:auto}
 .mk.s-now circle{fill:var(--leaf)} .mk.s-next circle{fill:var(--accent)} .mk.s-year circle{fill:var(--sun)}
 .mk.sel circle{stroke:var(--ink);stroke-width:3}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -2902,8 +2903,8 @@ section{display:flex;flex-direction:column;gap:14px}
    "id": "sceaux",
    "name": "Sceaux et Châtenay-Malabry (92)",
    "map": "idf",
-   "lat": 48.772,
-   "lon": 2.285,
+   "lat": 48.779,
+   "lon": 2.29,
    "ids": [
     "a-sceaux",
     "petitstouts",
@@ -3345,7 +3346,9 @@ section{display:flex;flex-direction:column;gap:14px}
     document.getElementById('place-name').textContent = pl.name;
     document.getElementById('place-link').href = 'https://www.google.com/maps/search/?api=1&query='+pl.lat+','+pl.lon;
     const box=document.getElementById('place-cards'); box.innerHTML='';
-    sink(pl.ids.map(i=>byId[i]).filter(e=>e&&passes(e))).forEach(e=>box.appendChild(card(e,true)));
+    // en cours (fin la plus proche d'abord), puis à venir (par date), puis toute l'année, puis terminé
+    const rank = e => { const f=parse(e.from), t=parse(e.to); if(t && t<today) return [3,-t]; if(f && f>today) return [1,+f]; if(t) return [0,+t]; if(f) return [0,8e15]; return [2,0]; };
+    sink(pl.ids.map(i=>byId[i]).filter(e=>e&&passes(e)).sort((a,b)=>{ const x=rank(a), y=rank(b); return (x[0]-y[0]) || (x[1]-y[1]); })).forEach(e=>box.appendChild(card(e,true)));
   }
   document.getElementById('place-close').addEventListener('click',()=>selectPlace(null));
   function renderMap(){
